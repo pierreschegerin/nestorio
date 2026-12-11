@@ -24,6 +24,19 @@ interface DashboardPageProps {
   }>;
 }
 
+function DashboardUnavailable() {
+  return (
+    <main className="p-6">
+      <Card>
+        <CardHeader>
+          <CardTitle>Tableau de bord indisponible</CardTitle>
+          <CardDescription>Réessayez de charger ce projet.</CardDescription>
+        </CardHeader>
+      </Card>
+    </main>
+  );
+}
+
 export default async function DashboardPage({
   searchParams,
 }: DashboardPageProps) {
@@ -47,7 +60,13 @@ export default async function DashboardPage({
         .limit(1)
         .maybeSingle();
 
-    if (!sourceProjectError && projectWithSource?.id) {
+    if (sourceProjectError) {
+      console.error("[dashboard] Échec de la recherche d’un projet avec source", {
+        operation: "projects.select(sources!inner)",
+        code: sourceProjectError.code,
+        message: sourceProjectError.message,
+      });
+    } else if (projectWithSource?.id) {
       redirect(
         `/dashboard?projectId=${encodeURIComponent(projectWithSource.id)}`,
       );
@@ -60,7 +79,16 @@ export default async function DashboardPage({
       .limit(1)
       .maybeSingle();
 
-    if (!firstProjectError && firstProject?.id) {
+    if (firstProjectError) {
+      console.error("[dashboard] Échec de la recherche du premier projet", {
+        operation: "projects.select",
+        code: firstProjectError.code,
+        message: firstProjectError.message,
+      });
+      return <DashboardUnavailable />;
+    }
+
+    if (firstProject?.id) {
       redirect(`/dashboard?projectId=${encodeURIComponent(firstProject.id)}`);
     }
 
@@ -97,17 +125,7 @@ export default async function DashboardPage({
     theme,
     search,
   }).catch(() => null);
-  if (!dashboard)
-    return (
-      <main className="p-6">
-        <Card>
-          <CardHeader>
-            <CardTitle>Tableau de bord indisponible</CardTitle>
-            <CardDescription>Réessayez de charger ce projet.</CardDescription>
-          </CardHeader>
-        </Card>
-      </main>
-    );
+  if (!dashboard) return <DashboardUnavailable />;
   return (
     <main className="app-page">
       <SourceImportToast />

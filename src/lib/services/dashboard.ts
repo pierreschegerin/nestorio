@@ -77,24 +77,73 @@ export interface DashboardReviewFilters {
   urgent?: string;
 }
 
+class DashboardLoadError extends Error {
+  constructor(
+    readonly operation: string,
+    failure: { code?: string; message: string },
+  ) {
+    super(failure.message);
+    this.code = failure.code;
+  }
+
+  readonly code?: string;
+}
+
 export async function getProjectDashboardData(
+  projectId: string,
+  filters?: DashboardReviewFilters,
+): Promise<ProjectDashboardData> {
+  try {
+    return await loadProjectDashboardData(projectId, filters);
+  } catch (error) {
+    if (error instanceof DashboardLoadError) {
+      console.error("[dashboard] Échec du chargement", {
+        projectId,
+        operation: error.operation,
+        code: error.code,
+        message: error.message,
+      });
+    } else {
+      console.error("[dashboard] Erreur inattendue au chargement", { projectId, error });
+    }
+    throw error;
+  }
+}
+
+async function loadProjectDashboardData(
   projectId: string,
   filters?: DashboardReviewFilters,
 ): Promise<ProjectDashboardData> {
   const supabase = await createClient();
   const { data: { user }, error: authError } = await supabase.auth.getUser();
-  if (authError || !user) throw new Error("Authentification requise.");
-  const { data: project, error: projectError } = await supabase.from("projects").select("id").eq("id", projectId).eq("owner_id", user.id).maybeSingle();
-  if (projectError || !project) throw new Error("Projet introuvable.");
+  if (authError) throw new DashboardLoadError("auth.getUser", authError);
+  if (!user) {
+    throw new DashboardLoadError("auth.getUser", {
+      code: "UNAUTHENTICATED",
+      message: "Authentification requise.",
+    });
+  }
+
+  // Use the same RLS visibility as the sidebar, including administrator access.
+  const { data: project, error: projectError } = await supabase
+    .from("projects")
+    .select("id")
+    .eq("id", projectId)
+    .maybeSingle();
+  if (projectError) throw new DashboardLoadError("projects.select", projectError);
+  if (!project) {
+    throw new DashboardLoadError("projects.select", {
+      code: "PROJECT_NOT_VISIBLE",
+      message: "Le projet est absent ou inaccessible pour la session.",
+    });
+  }
 
   const { data: sourceRows, error: sourceError } = await supabase
     .from("sources")
     .select("id, platform, target_url, last_scraped_at")
     .eq("project_id", projectId);
 
-  if (sourceError) {
-    throw new Error(`Impossible de récupérer les sources du projet : ${sourceError.message}`);
-  }
+  if (sourceError) throw new DashboardLoadError("sources.select", sourceError);
 
   const sources = (sourceRows ?? []) as DashboardSource[];
   const sourceIds = filters?.source_id
@@ -106,9 +155,14 @@ export async function getProjectDashboardData(
     // Split pages and analysis lookups to stay below PostgREST row and URL limits.
     const pageSize = 500;
     for (let offset = 0; ; offset += pageSize) {
-      const {data,error} = await supabase.from("reviews").select("*").in("source_id",sourceIds)
-        .order("published_at",{ascending:false,nullsFirst:false}).order("id").range(offset,offset+pageSize-1);
-      if (error) throw new Error("Impossible de récupérer les avis du projet.");
+      const { data, error } = await supabase
+        .from("reviews")
+        .select("*")
+        .in("source_id", sourceIds)
+        .order("published_at", { ascending: false, nullsFirst: false })
+        .order("id")
+        .range(offset, offset + pageSize - 1);
+      if (error) throw new DashboardLoadError("reviews.select", error);
       reviewRows.push(...(data as ReviewRow[]));
       if (data.length < pageSize) break;
     }
@@ -116,10 +170,12 @@ export async function getProjectDashboardData(
   const analysesByReviewId = new Map<string, ReviewAnalysisResult>();
   const batchSize = 100;
   for (let offset = 0; offset < reviewRows.length; offset += batchSize) {
-    const ids = reviewRows.slice(offset,offset+batchSize).map(row=>row.id);
-    const {data,error} = await supabase.from("analysis_results").select("*").in("review_id",ids);
-    if(error) throw new Error("Impossible de récupérer les analyses des avis.");
-    for(const analysis of data as ReviewAnalysisResult[]) analysesByReviewId.set(analysis.review_id,analysis);
+    const ids = reviewRows.slice(offset, offset + batchSize).map((row) => row.id);
+    const { data, error } = await supabase.from("analysis_results").select("*").in("review_id", ids);
+    if (error) throw new DashboardLoadError("analysis_results.select", error);
+    for (const analysis of data as ReviewAnalysisResult[]) {
+      analysesByReviewId.set(analysis.review_id, analysis);
+    }
   }
   const reviews: EnrichedReview[] = reviewRows.map(review => ({
     ...review,
