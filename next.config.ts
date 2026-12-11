@@ -1,9 +1,17 @@
 import type { NextConfig } from "next";
 import { getSupabaseEnvironment } from "./src/lib/supabase/env";
 
-const publicVariables = new Set(["NEXT_PUBLIC_SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_ANON_KEY"]);
-if (Object.keys(process.env).some((name) => name.startsWith("NEXT_PUBLIC_") && !publicVariables.has(name))) {
-  throw new Error("Only the Supabase URL and anon key may use NEXT_PUBLIC_.");
+const publicVariables = new Set([
+  "NEXT_PUBLIC_SUPABASE_URL",
+  "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+  "NEXT_PUBLIC_APP_URL",
+  "NEXT_PUBLIC_SITE_URL",
+]);
+if (Object.keys(process.env).some((name) =>
+  name.startsWith("NEXT_PUBLIC_") &&
+  !publicVariables.has(name) &&
+  !name.startsWith("NEXT_PUBLIC_VERCEL_"))) {
+  throw new Error("Only approved public variables may use NEXT_PUBLIC_.");
 }
 // Catch a service key mistakenly stored under the public anon variable before
 // Next.js can inline it into a browser asset.
