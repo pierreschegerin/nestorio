@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   title: "ReviewPulse — Comprenez vos avis clients",
   description:
     "Rassemblez vos avis clients et repérez les tendances qui vous aideront à prendre les bonnes décisions.",
+  verification: {
+    google: "VoyjNUlJWLWqMKAUs0qIcasg_CG2fM7vSiZPkaWW-Zk",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
