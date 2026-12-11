@@ -30,8 +30,11 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
+# Secrets, including nested tooling directories
+.env
+.env.*
+!.env.example
+.envrc
 
 # vercel
 .vercel
@@ -39,3 +42,35 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local data, caches, logs, database exports and credentials
+tmp/
+temp/
+.cache/
+.turbo/
+.eslintcache
+.npm/
+logs/
+*.log
+*.dump
+*.dump.*
+*.backup
+*.bak
+*.tmp
+*.temp
+*.sql.gz
+dump*.sql
+backup*.sql
+*_dump.sql
+*.sqlite*
+*.db
+*.key
+*.p12
+*.pfx
+/dumps/
+/backups/
+supabase/.temp/
+supabase/.branches/
+scripts/local-data/
+*credentials*.json
+*service-account*.json

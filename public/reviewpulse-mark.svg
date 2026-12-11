@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="r" x1="7" y1="46" x2="53" y2="8" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6041df"/>
+      <stop offset=".43" stop-color="#a24eb0"/>
+      <stop offset=".74" stop-color="#f36588"/>
+      <stop offset="1" stop-color="#ff8665"/>
+    </linearGradient>
+    <linearGradient id="pulse" x1="3" y1="40" x2="58" y2="33" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6041df"/>
+      <stop offset=".45" stop-color="#ad50ae"/>
+      <stop offset="1" stop-color="#ff7775"/>
+    </linearGradient>
+    <linearGradient id="leg" x1="42" y1="37" x2="58" y2="61" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b83d71"/>
+      <stop offset=".55" stop-color="#ed4879"/>
+      <stop offset="1" stop-color="#fa5378"/>
+    </linearGradient>
+  </defs>
+  <g stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M41.5 38C43.4 50.7 50.2 59.7 60 60" stroke="url(#leg)"/>
+    <path d="M8.5 60V8.2Q8.5 4 12.8 4H42C52.2 4 59.5 11.6 59.5 21.3S52.1 38.3 43.8 38.3" stroke="url(#r)"/>
+    <path d="M3.8 39H9.8C14.3 39 15 36.2 17.1 32.8Q18.6 30 19.8 34.3L23 47.6Q24.8 54.2 26.4 46.9L32.6 23.8Q34.8 17.8 36.7 24.9L39 35.2Q39.6 38.9 43.8 38.3" stroke="url(#pulse)"/>
+  </g>
+</svg>

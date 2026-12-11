@@ -1,5 +1,17 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Sécurité et configuration
+
+Copier `.env.example` vers `.env.local` et renseigner les valeurs locales. Seules
+`NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_ANON_KEY` sont publiques.
+Appliquer la migration `supabase/migrations/20261211141453_security_hardening.sql`
+après les migrations précédentes avant de déployer le code : les opérations
+facturables restent bloquées tant que les quotas SQL ne sont pas disponibles.
+
+Exécuter `npm run test:security`, `npm run lint`, puis `npm run build`.
+Le [rapport de sécurité](docs/security-audit.md) détaille les corrections, les
+vérifications dans Supabase et le nettoyage des instantanés Git locaux.
+
 ## Getting Started
 
 First, run the development server:

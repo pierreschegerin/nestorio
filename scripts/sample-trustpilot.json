@@ -1,0 +1,5 @@
+{
+  "props": { "pageProps": { "reviews": [
+    { "id": "synthetic-review-1", "consumer": { "displayName": "Client fictif" }, "rating": 4, "title": "Exemple fictif", "text": "Le service de démonstration était agréable.", "dates": { "publishedDate": "2026-01-01T10:00:00Z" } }
+  ] } }
+}

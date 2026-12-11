@@ -1,69 +1,260 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Footer } from "@/components/layout/Footer";
+import {
+  ArrowDownRight,
+  ArrowRight,
+  AudioLines,
+  BellRing,
+  Check,
+  ChevronDown,
+  CirclePlay,
+  GitMerge,
+  Layers3,
+  MessageSquareText,
+  Radar,
+  Sparkles,
+  TrendingUp,
+} from "lucide-react";
+import { MobileNavigation } from "@/components/landing/mobile-navigation";
+import { Brand } from "@/components/brand";
+import { ReviewSourcesCarousel } from "@/components/landing/review-sources-carousel";
+import { PlatformLogo } from "@/components/platform-logo";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { IndustryPreview } from "@/components/landing/industry-preview";
+import { ReplySandbox } from "@/components/landing/reply-sandbox";
+import { Pricing } from "@/components/landing/pricing";
+import { SmoothScroll } from "@/components/landing/smooth-scroll";
+import "./landing.css";
 
+const links = [
+  ["Fonctionnalités", "#fonctionnalites"],
+  ["Démo live", "#demo"],
+  ["Tarifs", "#tarifs"],
+  ["FAQ", "#faq"],
+];
+const questions = [
+  [
+    "Faut-il être administrateur de ma fiche Google ?",
+    "Vous pouvez retrouver un établissement et analyser ses avis publics à partir de son nom ou de son adresse. La publication d’une réponse se fait ensuite depuis votre propre compte sur la plateforme.",
+  ],
+  [
+    "Comment les données des clients sont-elles utilisées ?",
+    "Les avis importés et leurs analyses sont associés à votre espace. Les textes à analyser sont transmis au fournisseur IA. Vous pouvez supprimer les avis du projet depuis le fil d’avis. Votre organisation reste responsable de ses obligations RGPD et de ses durées de conservation.",
+  ],
+  [
+    "À quelle fréquence les avis sont-ils synchronisés ?",
+    "Une collecte est lancée à la connexion d’une source. Vous pouvez ensuite la relancer depuis Sources et y consulter la date du dernier passage.",
+  ],
+  [
+    "Puis-je gérer plusieurs établissements ?",
+    "Oui. Chaque établissement peut disposer de son projet, de ses sources et de ses consignes de réponse. Vous pouvez changer de projet depuis la navigation ou la palette de commandes.",
+  ],
+];
+const comparison = [
+  {
+    title: "Avant",
+    Icon: Layers3,
+    items: [
+      "Ouvrir chaque plateforme une à une",
+      "Retrouver les plaintes au fil de l’eau",
+      "Rédiger chaque réponse en partant de zéro",
+    ],
+  },
+  {
+    title: "Avec ReviewPulse",
+    Icon: TrendingUp,
+    items: [
+      "Parcourir un fil commun par établissement",
+      "Trier les irritants par fréquence et sévérité",
+      "Personnaliser un brouillon déjà contextualisé",
+    ],
+  },
+];
+function NavigationLinks() {
+  return links.map(([label, href]) => (
+    <a key={href} href={href}>
+      {label}
+    </a>
+  ));
+}
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <SmoothScroll />
+      <div className="landing">
+      <header className="landing-masthead">
+        <div className="landing-nav">
+        <Link href="/" aria-label="ReviewPulse, accueil">
+          <Brand />
+        </Link>
+        <nav aria-label="Navigation principale">
+          <NavigationLinks />
+        </nav>
+        <div className="nav-actions">
+          <ThemeToggle />
+          <Link href="/login">Connexion</Link>
+          <Link href="/signup" className="rp-primary">
+            Créer un espace <ArrowRight size={14} />
+          </Link>
+          <MobileNavigation links={links} />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
         </div>
+      </header>
+      <main>
+        <section className="hero-band">
+          <div className="hero-inner">
+            <div className="hero-copy">
+              <span className="hero-label">
+                <AudioLines size={17} /> Intelligence des avis clients
+              </span>
+              <h1>
+                Repérez ce qui
+                <br />
+                vous coûte
+                <br />
+                <span>des étoiles.</span>
+              </h1>
+              <p>
+                Réunissez vos avis, identifiez ce qui fait baisser votre note et
+                répondez en quelques clics avec l’IA.
+              </p>
+              <div className="hero-actions">
+                <Link href="/signup" className="rp-primary">
+                  Créer mon espace <ArrowRight size={17} />
+                </Link>
+                <a href="#demo" className="rp-secondary">
+                  <CirclePlay size={17} /> Tester la démo
+                </a>
+              </div>
+            </div>
+            <IndustryPreview />
+          </div>
+        </section>
+        <ReviewSourcesCarousel />
+        <section id="fonctionnalites" className="landing-section">
+          <div className="section-intro">
+            <span className="section-label">
+              <Radar size={16} /> Fonctionnalités
+            </span>
+            <h2>De l’avis dispersé à la décision.</h2>
+            <p>Un même espace pour écouter, comprendre et agir.</p>
+          </div>
+          <div className="feature-grid">
+            <article className="feature-wide">
+              <GitMerge />
+              <h3>Un seul fil pour vos sources</h3>
+              <p>
+                Rassemblez les avis Google et Trustpilot de chaque
+                établissement. Le connecteur App Store est prévu.
+              </p>
+              <div className="mini-feed" aria-hidden>
+                {[
+                  "Google Business · Service en salle",
+                  "Trustpilot · Commande en ligne",
+                ].map((item, i) => (
+                  <span key={item}>
+                    <PlatformLogo
+                      platform={i ? "trustpilot" : "google"}
+                      className="size-4"
+                    />
+                    {item}
+                    <b>{i ? 4 : 5} ★</b>
+                  </span>
+                ))}
+              </div>
+            </article>
+            <article>
+              <Sparkles />
+              <h3>Les thèmes selon Gemini</h3>
+              <p>
+                Retrouvez les frustrations et les opportunités derrière les mots
+                de vos clients.
+              </p>
+              <div className="mini-bars" aria-hidden>
+                {[40, 60, 48, 75, 64, 90, 81, 98].map((n, i) => (
+                  <i key={i} style={{ height: n + "%" }} />
+                ))}
+              </div>
+            </article>
+            <article>
+              <BellRing />
+              <h3>Les alertes critiques</h3>
+              <p>
+                Dès l’analyse d’un avis, repérez les retours urgents et leur
+                niveau de sévérité.
+              </p>
+            </article>
+            <article className="feature-wide">
+              <MessageSquareText />
+              <h3>La bonne réponse en un clic</h3>
+              <p>
+                Générez un brouillon au ton de votre établissement, ajustez-le
+                puis copiez-le pour le publier.
+              </p>
+              <a href="#demo">
+                Essayer le studio <ArrowDownRight size={15} />
+              </a>
+            </article>
+          </div>
+        </section>
+        <ReplySandbox />
+        <section className="landing-section">
+          <div className="section-intro">
+            <h2>Ce qui change au quotidien.</h2>
+          </div>
+          <div className="comparison">
+            {comparison.map(({ title, Icon, items }, i) => {
+              return (
+                <article key={title}>
+                  <h3>
+                    <Icon size={20} />
+                    {title}
+                  </h3>
+                  <ul>
+                    {items.map((line) => (
+                      <li key={line}>
+                        {i ? <Check size={16} /> : <span aria-hidden>−</span>}
+                        {line}
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+        <Pricing />
+        <section id="faq" className="landing-section faq">
+          <div className="section-intro">
+            <h2>Questions fréquentes.</h2>
+          </div>
+          <div>
+            {questions.map(([question, answer]) => (
+              <details key={question} name="faq">
+                <summary>
+                  {question}
+                  <ChevronDown size={17} />
+                </summary>
+                <div>
+                  <p>{answer}</p>
+                </div>
+              </details>
+            ))}
+          </div>
+        </section>
+        <section className="last-call">
+          <div>
+            <h2>Que disent vos clients aujourd’hui ?</h2>
+            <p>Connectez votre première source pour le découvrir.</p>
+          </div>
+          <Link href="/signup" className="rp-primary">
+            Créer mon espace <ArrowRight size={16} />
+          </Link>
+        </section>
       </main>
-    </div>
+
+      </div>
+      <Footer />
+    </>
   );
 }
