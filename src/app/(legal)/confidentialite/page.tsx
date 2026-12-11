@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { ContentPage } from "@/components/layout/content-page";
 import { CookiePreferences } from "@/components/layout/cookie-preferences";
 export const metadata: Metadata = {
-  title: "Politique de confidentialité — ReviewPulse",
+  title: "Politique de confidentialité — SReview",
   description:
-    "Cette trame décrit les traitements à documenter pour les comptes, les avis clients et les échanges avec ReviewPulse.",
+    "Cette trame décrit les traitements à documenter pour les comptes, les avis clients et les échanges avec SReview.",
   robots: { index: false, follow: true },
 };
 export default function Page() {
@@ -12,7 +12,7 @@ export default function Page() {
     <ContentPage
       draft
       title="Politique de confidentialité"
-      intro="Cette trame décrit les traitements à documenter pour les comptes, les avis clients et les échanges avec ReviewPulse."
+      intro="Cette trame décrit les traitements à documenter pour les comptes, les avis clients et les échanges avec SReview."
       sections={[
         {
           title: "Responsable et rôles",
@@ -51,7 +51,7 @@ export default function Page() {
           title: "Exercer vos droits",
           paragraphs: [
             "Dans les conditions prévues par le RGPD, vous pouvez demander l’accès, la rectification, l’effacement, la limitation, la portabilité et vous opposer à certains traitements. Vous pouvez retirer un consentement à tout moment, sans remettre en cause le traitement antérieur. Vous pouvez également communiquer des directives concernant le sort de vos données après votre décès.",
-            "Adressez votre demande à contact@reviewpulse.fr. Une preuve d’identité ne sera demandée qu’en cas de doute raisonnable. La réponse intervient en principe sous un mois, avec prolongation motivée possible dans les conditions légales. Si votre demande concerne un avis traité pour un client, ReviewPulse l’assiste ou transmet la demande au responsable compétent.",
+            "Adressez votre demande à contact@reviewpulse.fr. Une preuve d’identité ne sera demandée qu’en cas de doute raisonnable. La réponse intervient en principe sous un mois, avec prolongation motivée possible dans les conditions légales. Si votre demande concerne un avis traité pour un client, SReview l’assiste ou transmet la demande au responsable compétent.",
             "Vous pouvez introduire une réclamation auprès de la CNIL : www.cnil.fr, 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07.",
           ],
         },

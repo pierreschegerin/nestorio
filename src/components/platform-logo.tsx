@@ -9,6 +9,7 @@ const logos = {
   trustpilot: { src: "/platforms/trustpilot.png", label: "Trustpilot" },
   tripadvisor: { src: "/platforms/tripadvisor.png", label: "TripAdvisor" },
   appstore: { src: "/platforms/app-store.png", label: "App Store" },
+  google_play: { src: "/platforms/google-play.png", label: "Google Play" },
   pagesjaunes: { src: "/platforms/pages-jaunes.png", label: "Pages Jaunes" },
   avis_verifies: { src: "/platforms/avis-verifies.png", label: "Avis Vérifiés" },
 } satisfies Record<PlatformLogoName, { src: string; label: string }>;

@@ -3,25 +3,36 @@ import type {
   SourceIngestionProgress,
   SourceIngestionResult,
 } from "@/types/source-ingestion";
-import type { DashboardSource } from "@/types/dashboard";
+import { reviewSourceLabels, reviewSourcePlatform } from "@/lib/sources/review-source-url";
+import type { DashboardSource, SourcePlatform } from "@/types/dashboard";
 export const platformLabels = {
-  google: "Google Business",
-  trustpilot: "Trustpilot",
-  appstore: "App Store",
+  google: reviewSourceLabels.google_maps,
+  trustpilot: reviewSourceLabels.trustpilot,
+  appstore: reviewSourceLabels.app_store,
+  tripadvisor: reviewSourceLabels.tripadvisor,
+  google_play: reviewSourceLabels.google_play,
   pagesjaunes: "Pages Jaunes",
   avis_verifies: "Avis Vérifiés",
-};
-export async function syncSource(projectId: string, source: DashboardSource) {
+} satisfies Record<SourcePlatform, string>;
+
+export async function syncSource(
+  projectId: string,
+  source: DashboardSource,
+  maxReviews: number,
+  onProgress?: (event: SourceIngestionProgress) => void,
+) {
+  const platform = reviewSourcePlatform(source.platform);
+  if (!platform) throw new Error("Cette plateforme ne prend plus en charge la collecte automatique.");
   return ingestSources(projectId, [
     {
       source_id: source.id,
-      connector_id:
-        source.platform === "google" ? "google_maps" : source.platform,
+      connector_id: platform,
       name: platformLabels[source.platform],
       target_url: source.target_url,
       query: source.target_url.slice(0, 300),
+      max_reviews: maxReviews,
     },
-  ]);
+  ], onProgress);
 }
 
 export async function ingestSources(

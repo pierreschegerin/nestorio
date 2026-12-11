@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { ContentPage } from "@/components/layout/content-page";
 import { legalIdentity } from "@/config/footer";
 export const metadata: Metadata = {
-  title: "Mentions légales — ReviewPulse",
+  title: "Mentions légales — SReview",
   description:
-    "Identification de l’éditeur et informations relatives à la publication du site ReviewPulse.",
+    "Identification de l’éditeur et informations relatives à la publication du site SReview.",
   robots: { index: false, follow: true },
 };
 export default function Page() {
@@ -12,7 +12,7 @@ export default function Page() {
     <ContentPage
       draft
       title="Mentions légales"
-      intro="Identification de l’éditeur et informations relatives à la publication du site ReviewPulse."
+      intro="Identification de l’éditeur et informations relatives à la publication du site SReview."
       sections={[
         {
           title: "Direction de la publication",
@@ -23,7 +23,7 @@ export default function Page() {
         {
           title: "Propriété intellectuelle",
           paragraphs: [
-            "Les droits sur les contenus, le logiciel et les signes distinctifs de ReviewPulse appartiennent à leurs titulaires respectifs. Toute réutilisation doit respecter leurs droits et les exceptions prévues par la loi. Les marques des plateformes citées restent la propriété de leurs titulaires.",
+            "Les droits sur les contenus, le logiciel et les signes distinctifs de SReview appartiennent à leurs titulaires respectifs. Toute réutilisation doit respecter leurs droits et les exceptions prévues par la loi. Les marques des plateformes citées restent la propriété de leurs titulaires.",
           ],
         },
         {

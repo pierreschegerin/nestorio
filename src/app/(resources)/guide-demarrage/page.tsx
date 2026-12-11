@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import { ContentPage } from "@/components/layout/content-page";
 export const metadata: Metadata = {
-  title: "Guide de démarrage — ReviewPulse",
+  title: "Guide de démarrage — SReview",
   description:
-    "Les premières étapes pour comprendre vos avis clients avec ReviewPulse.",
+    "Les premières étapes pour comprendre vos avis clients avec SReview.",
 };
 export default function Page() {
   return (
     <ContentPage
       title="Guide de démarrage"
-      intro="Les premières étapes pour comprendre vos avis clients avec ReviewPulse."
+      intro="Les premières étapes pour comprendre vos avis clients avec SReview."
       sections={[
         {
           title: "1. Créez votre espace",

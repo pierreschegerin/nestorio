@@ -1,15 +1,11 @@
-import { isSourceUrlAllowed } from "@/lib/sources/url-policy";
+import { normalizeReviewSourceUrl } from "@/lib/sources/normalize-url";
+import { reviewSourcePlatform, storedSourcePlatform } from "@/lib/sources/review-source-url";
+import type { SupportedSourcePlatform } from "@/types/source-ingestion";
+import { createSourceSchema } from "@/lib/sources/create-schema";
 import { withApiSecurity } from "@/lib/api-security";
 import { NextResponse } from "next/server";
-import { z } from "zod";
 
 import { createClient } from "@/lib/supabase/server";
-
-const createSourceSchema = z.strictObject({
-  project_id: z.string().uuid(),
-  platform: z.enum(["trustpilot", "google", "appstore", "pagesjaunes", "avis_verifies"]),
-  target_url: z.string().url().max(2000),
-});
 
 const INITIAL_REVIEW_LIMIT = 50;
 
@@ -17,7 +13,7 @@ interface ScrapingJob {
   event: "source/scrape.requested";
   source_id: string;
   project_id: string;
-  platform: z.infer<typeof createSourceSchema>["platform"];
+  platform: Exclude<SupportedSourcePlatform, "trustpilot">;
   target_url: string;
   limit: number;
   callback_url: string;
@@ -61,7 +57,7 @@ async function handlePOST(request: Request) {
   }
 
   const parsed = createSourceSchema.safeParse(body);
-  if (!parsed.success || !isSourceUrlAllowed(parsed.data.platform, parsed.data.target_url)) {
+  if (!parsed.success) {
     return NextResponse.json(
       {
         success: false,
@@ -81,17 +77,28 @@ async function handlePOST(request: Request) {
     if (!user) return NextResponse.json({ success: false, error: { code: "UNAUTHENTICATED", message: "Connectez-vous pour ajouter une source." } }, { status: 401 });
     const { data: project, error: projectError } = await supabase.from("projects").select("id").eq("id", parsed.data.project_id).eq("owner_id", user.id).maybeSingle();
     if (projectError || !project) return NextResponse.json({ success: false, error: { code: "PROJECT_ACCESS_DENIED", message: "Projet introuvable ou accès refusé." } }, { status: 404 });
+    const normalized = await normalizeReviewSourceUrl(parsed.data.target_url).catch((error: Error) => error);
+    if (normalized instanceof Error || (parsed.data.platform && reviewSourcePlatform(parsed.data.platform) !== normalized.platform)) {
+      const message = normalized instanceof Error ? normalized.message : "Le lien ne correspond pas à la plateforme sélectionnée.";
+      return NextResponse.json({ success: false, error: { code: "INVALID_SOURCE_URL", message } }, { status: 400 });
+    }
+    const platform = storedSourcePlatform(normalized.platform);
     const { data: source, error: insertError } = await supabase
       .from("sources")
-      .insert({ ...parsed.data, user_id: user.id })
+      .insert({ project_id: parsed.data.project_id, platform, target_url: normalized.url, user_id: user.id })
       .select("*")
       .single();
 
     if (insertError) {
+      console.error("[source-ingestion] Création de la source", { projectId: parsed.data.project_id, error: insertError });
       return NextResponse.json(
         { success: false, error: { code: "SOURCE_INSERT_FAILED", message: "La requête n’a pas pu aboutir." } },
         { status: 500 },
       );
+    }
+
+    if (platform === "trustpilot" || !process.env.SCRAPING_WEBHOOK_URL) {
+      return NextResponse.json({ success: true, source }, { status: 201 });
     }
 
     const appUrl = process.env.APP_URL;
@@ -101,15 +108,16 @@ async function handlePOST(request: Request) {
       event: "source/scrape.requested",
       source_id: source.id,
       project_id: parsed.data.project_id,
-      platform: parsed.data.platform,
-      target_url: parsed.data.target_url,
+      platform,
+      target_url: normalized.url,
       limit: INITIAL_REVIEW_LIMIT,
       callback_url: callbackUrl.toString(),
     };
 
     try {
       await dispatchScrapingJob(job);
-    } catch {
+    } catch (error) {
+      console.error("[source-ingestion] Déclenchement du worker externe", { sourceId: source.id, error });
       const message = "Échec du déclenchement du scraping.";
       return NextResponse.json(
         {

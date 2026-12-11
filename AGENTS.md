@@ -1,4 +1,4 @@
-# ReviewPulse — Rules & Tech Stack
+# SReview — Rules & Tech Stack
 
 ## Tech Stack
 - Framework: Next.js 14+ (App Router, React Server Components, TypeScript)

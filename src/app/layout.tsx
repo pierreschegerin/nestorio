@@ -6,7 +6,7 @@ import { NuqsAdapter } from "nuqs/adapters/next/app";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ReviewPulse — Comprenez vos avis clients",
+  title: "SReview — Comprenez vos avis clients",
   description:
     "Rassemblez vos avis clients et repérez les tendances qui vous aideront à prendre les bonnes décisions.",
   verification: {

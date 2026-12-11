@@ -1,7 +1,7 @@
 import type { FooterSection } from "@/types/footer";
 
 export const footerConfig = {
-  name: "ReviewPulse",
+  name: "SReview",
   baseline:
     "L’intelligence des avis clients pour repérer ce qui vous coûte des étoiles et améliorer votre note globale.",
   email: "contact@reviewpulse.fr",

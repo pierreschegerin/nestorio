@@ -12,7 +12,7 @@ export function ContentPage({
     <article className="mx-auto flex w-full max-w-3xl flex-col gap-8 px-4 py-12 sm:px-6 sm:py-16">
       <header className="flex flex-col gap-4">
         <p className="text-xs font-medium uppercase tracking-wider text-primary">
-          ReviewPulse · {draft ? "Informations légales" : "Ressources"}
+          SReview · {draft ? "Informations légales" : "Ressources"}
         </p>
         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
           {title}

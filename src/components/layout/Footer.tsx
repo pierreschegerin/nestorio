@@ -14,7 +14,7 @@ export function Footer({ className }: FooterProps) {
   return (
     <footer
       data-slot="footer"
-      aria-label="Pied de page ReviewPulse"
+      aria-label="Pied de page SReview"
       className={cn(
         "border-t border-border bg-background text-foreground",
         className,
@@ -25,7 +25,7 @@ export function Footer({ className }: FooterProps) {
           <div className="flex min-w-0 flex-col items-start gap-4">
             <Link
               href="/"
-              aria-label="ReviewPulse, accueil"
+              aria-label="SReview, accueil"
               className="inline-flex min-h-11 items-center rounded-sm"
             >
               <Brand />

@@ -71,7 +71,10 @@ export function withApiSecurity(
       if (db && options.quota) {
         // Atomic and shared by all instances; fail closed if the migration is absent.
         const { data, error } = await db.rpc("consume_api_quota", { operation: options.quota });
-        if (error) return failure(503, "QUOTA_UNAVAILABLE", "Service temporairement indisponible.");
+        if (error) {
+          console.error("[api-security] Contrôle du quota indisponible", { operation: options.quota, error });
+          return failure(503, "QUOTA_UNAVAILABLE", "Le contrôle du quota est temporairement indisponible.");
+        }
         if (data !== true) {
           const response = failure(429, "QUOTA_EXCEEDED", "Quota atteint. Réessayez plus tard.");
           response.headers.set("Retry-After", "3600");

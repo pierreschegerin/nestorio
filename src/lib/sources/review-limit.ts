@@ -1,0 +1,2 @@
+export const MIN_REVIEWS_PER_COLLECTION = 1;
+export const MAX_REVIEWS_PER_COLLECTION = 100;

@@ -1,4 +1,6 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SReview
+
+SReview rassemble les avis clients et aide à repérer les tendances qui influencent la note d’un établissement.
 
 ## Sécurité et configuration
 

@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { ContentPage } from "@/components/layout/content-page";
 export const metadata: Metadata = {
-  title: "Nouveautés / Changelog — ReviewPulse",
-  description: "Les capacités actuellement disponibles dans ReviewPulse.",
+  title: "Nouveautés / Changelog — SReview",
+  description: "Les capacités actuellement disponibles dans SReview.",
 };
 export default function Page() {
   return (
     <ContentPage
       title="Nouveautés / Changelog"
-      intro="Les capacités actuellement disponibles dans ReviewPulse."
+      intro="Les capacités actuellement disponibles dans SReview."
       sections={[
         {
           title: "Centralisation des avis",

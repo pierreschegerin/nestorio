@@ -24,6 +24,7 @@ import { IndustryPreview } from "@/components/landing/industry-preview";
 import { ReplySandbox } from "@/components/landing/reply-sandbox";
 import { Pricing } from "@/components/landing/pricing";
 import { SmoothScroll } from "@/components/landing/smooth-scroll";
+import { EstablishmentSearch } from "@/components/landing/establishment-search";
 import "./landing.css";
 
 const links = [
@@ -61,7 +62,7 @@ const comparison = [
     ],
   },
   {
-    title: "Avec ReviewPulse",
+    title: "Avec SReview",
     Icon: TrendingUp,
     items: [
       "Parcourir un fil commun par établissement",
@@ -84,7 +85,7 @@ export default function Home() {
       <div className="landing">
       <header className="landing-masthead">
         <div className="landing-nav">
-        <Link href="/" aria-label="ReviewPulse, accueil">
+        <Link href="/" aria-label="SReview, accueil">
           <Brand />
         </Link>
         <nav aria-label="Navigation principale">
@@ -101,35 +102,46 @@ export default function Home() {
         </div>
       </header>
       <main>
-        <section className="hero-band">
-          <div className="hero-inner">
-            <div className="hero-copy">
-              <span className="hero-label">
-                <AudioLines size={17} /> Intelligence des avis clients
-              </span>
-              <h1>
-                Repérez ce qui
-                <br />
-                vous coûte
-                <br />
-                <span>des étoiles.</span>
+        <div className="hero-band">
+          <section className="search-hero" aria-labelledby="establishment-search-title">
+            <div className="search-hero-inner">
+              <h1 id="establishment-search-title">
+                Analysez la réputation de votre établissement.
               </h1>
-              <p>
-                Réunissez vos avis, identifiez ce qui fait baisser votre note et
-                répondez en quelques clics avec l’IA.
-              </p>
-              <div className="hero-actions">
-                <Link href="/signup" className="rp-primary">
-                  Créer mon espace <ArrowRight size={17} />
-                </Link>
-                <a href="#demo" className="rp-secondary">
-                  <CirclePlay size={17} /> Tester la démo
-                </a>
-              </div>
+              <EstablishmentSearch />
+              <p>Gratuit · Sans inscription</p>
             </div>
-            <IndustryPreview />
-          </div>
-        </section>
+          </section>
+          <section>
+            <div className="hero-inner">
+              <div className="hero-copy">
+                <span className="hero-label">
+                  <AudioLines size={17} /> Intelligence des avis clients
+                </span>
+                <h2>
+                  Repérez ce qui
+                  <br />
+                  vous coûte
+                  <br />
+                  <span>des étoiles.</span>
+                </h2>
+                <p>
+                  Réunissez vos avis, identifiez ce qui fait baisser votre note et
+                  répondez en quelques clics avec l’IA.
+                </p>
+                <div className="hero-actions">
+                  <Link href="/signup" className="rp-primary">
+                    Créer mon espace <ArrowRight size={17} />
+                  </Link>
+                  <a href="#demo" className="rp-secondary">
+                    <CirclePlay size={17} /> Tester la démo
+                  </a>
+                </div>
+              </div>
+              <IndustryPreview />
+            </div>
+          </section>
+        </div>
         <ReviewSourcesCarousel />
         <section id="fonctionnalites" className="landing-section">
           <div className="section-intro">

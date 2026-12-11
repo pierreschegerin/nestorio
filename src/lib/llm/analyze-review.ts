@@ -1,5 +1,7 @@
 import "server-only";
 
+import { setTimeout as delay } from "node:timers/promises";
+
 import { GoogleGenAI } from "@google/genai";
 import { z } from "zod";
 
@@ -78,6 +80,7 @@ export async function analyzeReview(
   content: string,
   rating: number,
   model = "gemini-2.5-flash",
+  signal?: AbortSignal,
 ): Promise<ReviewAnalysis> {
   const apiKey = process.env.GEMINI_API_KEY
     ?? process.env.GOOGLE_API_KEY
@@ -92,6 +95,7 @@ export async function analyzeReview(
     contents: `Note : ${rating}/5\nAvis : ${content.slice(0, 8000)}`,
     config: {
       maxOutputTokens: 4096,
+      abortSignal: signal,
       httpOptions: { timeout: 20000 },
       systemInstruction,
       responseMimeType: "application/json",
@@ -108,8 +112,8 @@ export async function analyzeReview(
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : String(error);
       const isRetryable = /503|overload|overloaded|unavailable|resource.?exhausted/i.test(errorMessage);
-      if (!isRetryable || attempt === 3) throw error;
-      await new Promise((resolve) => setTimeout(resolve, 3000));
+      if (signal?.aborted || !isRetryable || attempt === 3) throw error;
+      await delay(3000, undefined, { signal });
     }
   }
 

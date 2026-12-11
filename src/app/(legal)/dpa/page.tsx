@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ContentPage } from "@/components/layout/content-page";
 export const metadata: Metadata = {
-  title: "Accord de traitement des données — DPA — ReviewPulse",
+  title: "Accord de traitement des données — DPA — SReview",
   description:
     "Trame d’accord de sous-traitance au sens de l’article 28 du RGPD, à compléter et à conclure avec chaque client concerné.",
   robots: { index: false, follow: true },
@@ -16,7 +16,7 @@ export default function Page() {
         {
           title: "Parties, objet et durée",
           paragraphs: [
-            "Responsable du traitement : [identité et adresse du client]. Sous-traitant : [identité et adresse de l’éditeur ReviewPulse]. Objet : collecte, organisation et analyse des avis ainsi que préparation de réponses sur instruction du client. Durée : [durée du contrat et période de restitution ou suppression].",
+            "Responsable du traitement : [identité et adresse du client]. Sous-traitant : [identité et adresse de l’éditeur SReview]. Objet : collecte, organisation et analyse des avis ainsi que préparation de réponses sur instruction du client. Durée : [durée du contrat et période de restitution ou suppression].",
           ],
         },
         {
@@ -42,7 +42,7 @@ export default function Page() {
           title: "Sous-traitants ultérieurs et transferts",
           paragraphs: [
             "[Annexe à compléter : nom de chaque prestataire, service, données, pays et garanties, notamment fournisseur IA, base de données, hébergement et collecte.] Choisir une autorisation écrite spécifique ou générale. En cas d’autorisation générale, prévoir une information préalable sur les changements et un délai d’opposition à définir.",
-            "Les obligations de protection sont répercutées contractuellement. ReviewPulse demeure responsable envers le client de leur exécution par ses sous-traitants ultérieurs. Tout transfert international doit respecter le chapitre V du RGPD et les instructions du client.",
+            "Les obligations de protection sont répercutées contractuellement. SReview demeure responsable envers le client de leur exécution par ses sous-traitants ultérieurs. Tout transfert international doit respecter le chapitre V du RGPD et les instructions du client.",
           ],
         },
         {

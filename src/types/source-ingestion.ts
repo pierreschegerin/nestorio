@@ -1,3 +1,19 @@
+export type ApifyReviewPlatform = "google_maps" | "tripadvisor" | "app_store" | "google_play";
+export type ReviewSourcePlatform = ApifyReviewPlatform | "trustpilot";
+export type SupportedSourcePlatform = "google" | "tripadvisor" | "appstore" | "google_play" | "trustpilot";
+
+export interface NormalizedReview {
+  externalId: string;
+  platform: ReviewSourcePlatform;
+  authorName: string;
+  rating: number;
+  title?: string | null;
+  content: string;
+  publishedAt: string;
+  ownerReply?: string | null;
+  language?: string | null;
+}
+
 export interface ParsedSourceReview {
   externalId: string;
   author: string | null;
@@ -20,6 +36,7 @@ export interface SourceIngestionResult {
   type: "complete";
   imported: number;
   analyzed: number;
+  analysisPending?: boolean;
 }
 
 export interface SourceIngestionInput {
@@ -28,4 +45,5 @@ export interface SourceIngestionInput {
   name: string;
   target_url: string;
   query: string;
+  max_reviews?: number;
 }

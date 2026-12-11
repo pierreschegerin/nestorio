@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Command as CommandIcon, Search } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { CATEGORY_LABELS } from "@/lib/constants/taxonomy";
+import { reviewSourcePlatform } from "@/lib/sources/review-source-url";
 import { platformLabels } from "@/lib/sources/sync-client";
 import { useWorkspace } from "./workspace-context";
 import type { WorkspaceProject } from "@/types/workspace";
@@ -120,7 +121,7 @@ export function CommandPalette({
               {projectId && (
                 <Command.Group heading="Sources">
                   {summary?.sources
-                    .filter((s) => s.platform !== "appstore")
+                    .filter((s) => reviewSourcePlatform(s.platform))
                     .map((s) => (
                       <Command.Item
                         key={s.id}

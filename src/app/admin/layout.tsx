@@ -20,7 +20,7 @@ async function AuthenticatedLayout({ children }: { children: ReactNode }) {
     <div className="min-h-screen bg-background">
       <header className="border-b border-border bg-card">
         <div className="mx-auto flex min-h-16 max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-3">
-          <Link href="/dashboard" aria-label="ReviewPulse, tableau de bord"><Brand /></Link>
+          <Link href="/dashboard" aria-label="SReview, tableau de bord"><Brand /></Link>
           <div className="flex items-center gap-3">
             <Link href="/dashboard" className="text-sm text-muted-foreground hover:text-primary">Retour au dashboard</Link>
             <ThemeToggle />

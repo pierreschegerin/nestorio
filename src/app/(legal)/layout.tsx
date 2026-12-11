@@ -15,7 +15,7 @@ export default function PublicLayout({
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <Link
             href="/"
-            aria-label="ReviewPulse, accueil"
+            aria-label="SReview, accueil"
             className="inline-flex min-h-11 items-center rounded-sm"
           >
             <Brand />

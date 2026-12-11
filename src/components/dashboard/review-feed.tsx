@@ -1,5 +1,6 @@
 "use client";
 
+import { platformLabels } from "@/lib/sources/sync-client";
 import { AlertTriangle, ChevronLeft, ChevronRight, Globe, Star, Trash2 } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
@@ -103,13 +104,7 @@ function highlightEvidence(content: string, evidence: string[]) {
 
 function sourceLabel(source?: DashboardSource): string {
   if (!source) return "Source inconnue";
-  return {
-    trustpilot: "Trustpilot",
-    google: "Google Business",
-    appstore: "App Store",
-    pagesjaunes: "Pages Jaunes",
-    avis_verifies: "Avis Vérifiés",
-  }[source.platform];
+  return platformLabels[source.platform];
 }
 
 function SourceBadge({ source }: { source?: DashboardSource }) {

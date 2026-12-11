@@ -67,7 +67,7 @@ export function AuthPage({ initialMode }: { initialMode: AuthMode }) {
       <div className="absolute right-4 top-4"><ThemeToggle /></div>
       <section className="relative grid w-full max-w-5xl overflow-hidden rounded-2xl border border-border bg-card md:min-h-[620px] md:grid-cols-[1fr_0.94fr]">
         <div className="relative hidden flex-col justify-between brand-night-panel overflow-hidden p-10 md:flex lg:p-12">
-          <Link href="/" className="relative flex w-fit items-center gap-3" aria-label="ReviewPulse, accueil"><Brand /></Link>
+          <Link href="/" className="relative flex w-fit items-center gap-3" aria-label="SReview, accueil"><Brand /></Link>
 
           <div className="relative max-w-md py-12">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-on-ink/15 bg-on-ink/5 px-3 py-1.5 text-xs font-medium text-on-ink-muted">
@@ -102,7 +102,7 @@ export function AuthPage({ initialMode }: { initialMode: AuthMode }) {
             </div>
           </div>
 
-          <p className="relative text-xs text-on-ink-muted">© ReviewPulse. Tous droits réservés.</p>
+          <p className="relative text-xs text-on-ink-muted">© SReview. Tous droits réservés.</p>
         </div>
 
         <div className="flex items-center justify-center p-6 sm:p-10 lg:p-14">
@@ -110,7 +110,7 @@ export function AuthPage({ initialMode }: { initialMode: AuthMode }) {
             <Link href="/" className="mb-10 flex w-fit items-center gap-2.5 md:hidden"><Brand /></Link>
 
             <div>
-              <p className="text-sm font-medium text-primary">Bienvenue sur ReviewPulse</p>
+              <p className="text-sm font-medium text-primary">Bienvenue sur SReview</p>
               <h2 className="mt-2 text-3xl font-semibold tracking-[-0.04em]">
                 {mode === "login" ? "Ravi de vous revoir." : "Créez votre compte."}
               </h2>
@@ -222,7 +222,7 @@ export function AuthPage({ initialMode }: { initialMode: AuthMode }) {
             </form>
 
             <p className="mt-7 text-center text-xs leading-5 text-muted-foreground">
-              <Link href="/#faq" className="underline underline-offset-4">Comment ReviewPulse utilise les avis clients</Link>
+              <Link href="/#faq" className="underline underline-offset-4">Comment SReview utilise les avis clients</Link>
             </p>
           </div>
         </div>

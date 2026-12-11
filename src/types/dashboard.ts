@@ -1,5 +1,7 @@
+import type { SupportedSourcePlatform } from "./source-ingestion";
+
 export type ReviewSentiment = "positive" | "neutral" | "negative";
-export type SourcePlatform = "trustpilot" | "google" | "appstore" | "pagesjaunes" | "avis_verifies";
+export type SourcePlatform = SupportedSourcePlatform | "pagesjaunes" | "avis_verifies";
 export type ReviewIntent = "complaint" | "praise" | "suggestion" | "question" | "churn_risk" | "comparison";
 export type ReviewEmotion = "joy" | "satisfaction" | "disappointment" | "frustration" | "anger" | "neutral";
 export type ReviewUrgency = "low" | "medium" | "high";
@@ -18,6 +20,12 @@ export interface DashboardSource {
   platform: SourcePlatform;
   target_url: string;
   last_scraped_at: string | null;
+}
+
+export interface ManualSourceDialogProps {
+  projectId: string;
+  platform: SupportedSourcePlatform;
+  onAdded: (source: DashboardSource) => void;
 }
 
 export interface ReviewAnalysisResult {
