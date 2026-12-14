@@ -64,6 +64,20 @@ test("API guard checks origin, content type and bytes, including chunked bodies"
   assert.equal((await handler(streamed)).status, 413);
 });
 
+test("API guard can accept an empty request stream while rejecting non-JSON bodies", async () => {
+  const handler = withApiSecurity(async (guarded) => Response.json({ hasBody: guarded.body !== null }), {
+    authentication: "public", allowEmptyBody: true,
+  });
+  const empty = new Request(`${origin}/api/test`, {
+    method: "POST",
+    body: new ReadableStream({ start(controller) { controller.close(); } }),
+    duplex: "half",
+  } as RequestInit);
+  assert.deepEqual(await (await handler(empty)).json(), { hasBody: false });
+  assert.equal((await handler(request("not JSON", { "content-type": "text/plain" }))).status, 415);
+  assert.deepEqual(await (await handler(request("{}"))).json(), { hasBody: true });
+});
+
 test("webhook bearer is mandatory, query tokens are refused, validation precedes DB access", async () => {
   process.env.SCRAPING_WEBHOOK_SECRET = "synthetic-test-secret-32-characters-minimum";
   assert.equal((await webhook(request("{}"))).status, 401);

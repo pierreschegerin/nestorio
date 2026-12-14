@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { ContentPage } from "@/components/layout/content-page";
 export const metadata: Metadata = {
-  title: "Conditions générales d’utilisation et de vente — SReview",
+  title: "Conditions générales d’utilisation et de vente — Nestorio",
   description:
-    "Trame des conditions applicables au service SReview, à adapter à l’offre commerciale et aux clients effectivement visés.",
+    "Trame des conditions applicables au service Nestorio, à adapter à l’offre commerciale et aux clients effectivement visés.",
   robots: { index: false, follow: true },
 };
 export default function Page() {
@@ -11,12 +11,12 @@ export default function Page() {
     <ContentPage
       draft
       title="Conditions générales d’utilisation et de vente"
-      intro="Trame des conditions applicables au service SReview, à adapter à l’offre commerciale et aux clients effectivement visés."
+      intro="Trame des conditions applicables au service Nestorio, à adapter à l’offre commerciale et aux clients effectivement visés."
       sections={[
         {
           title: "Objet et parties",
           paragraphs: [
-            "SReview permet de centraliser des avis clients, d’en analyser les tendances et de préparer des réponses. Le fournisseur est l’éditeur identifié dans les mentions légales. Clientèle visée : [à compléter : professionnels uniquement ou également consommateurs]. Version applicable, date d’effet et modalités d’acceptation : [à compléter].",
+            "Nestorio permet de centraliser des avis clients, d’en analyser les tendances et de préparer des réponses. Le fournisseur est l’éditeur identifié dans les mentions légales. Clientèle visée : [à compléter : professionnels uniquement ou également consommateurs]. Version applicable, date d’effet et modalités d’acceptation : [à compléter].",
           ],
         },
         {
@@ -47,7 +47,7 @@ export default function Page() {
         {
           title: "Données personnelles et propriété",
           paragraphs: [
-            "Les données importées restent soumises aux droits de leurs titulaires. Le traitement est décrit dans la politique de confidentialité et, lorsque SReview agit pour le compte du client, dans le DPA. [À compléter : licence technique limitée à la fourniture du service et conditions de restitution.]",
+            "Les données importées restent soumises aux droits de leurs titulaires. Le traitement est décrit dans la politique de confidentialité et, lorsque Nestorio agit pour le compte du client, dans le DPA. [À compléter : licence technique limitée à la fourniture du service et conditions de restitution.]",
           ],
         },
         {

@@ -26,7 +26,7 @@ import {
 } from "@/components/ui/table";
 import type { DashboardSource, EnrichedReview, ReviewSentiment } from "@/types/dashboard";
 import { getCategoryLabel } from "@/lib/constants/taxonomy";
-import { createClient } from "@/lib/supabase/client";
+import { saveReviewStatus } from "@/lib/review-actions";
 import type { ReviewStatus } from "@/types/dashboard";
 
 interface ReviewFeedProps {
@@ -56,7 +56,7 @@ function StarRating({ rating }: { rating: number }) {
         <Star
           key={index}
           aria-hidden="true"
-          className={`size-3.5 ${index < rating ? "fill-warning text-warning" : "text-border"}`}
+          className={`size-3.5 ${index < rating ? "fill-sun text-rating" : "text-muted-foreground"}`}
         />
       ))}
     </span>
@@ -112,7 +112,7 @@ function SourceBadge({ source }: { source?: DashboardSource }) {
   const color = source?.platform === "trustpilot"
     ? "border-success/25 bg-success/10 text-success"
     : source?.platform === "google"
-      ? "border-primary/25 bg-accent text-primary"
+      ? "border-brand/25 bg-accent text-brand"
       : "border-border bg-muted text-foreground";
 
   return (
@@ -152,8 +152,7 @@ export function ReviewFeed({ reviews, totalReviews, sources, projectId, initialR
     if (pendingStatus) return;
     setStatusError(null);setPendingStatus(reviewId);
     try {
-      const {data,error}=await createClient().from("reviews").update({status}).eq("id",reviewId).select("id").single();
-      if (error || !data) throw new Error();
+      await saveReviewStatus(reviewId, status);
       reload();router.refresh();
     } catch {setStatusError("Le statut n’a pas pu être enregistré. Réessayez.");}
     finally {setPendingStatus(null);}
@@ -236,7 +235,7 @@ export function ReviewFeed({ reviews, totalReviews, sources, projectId, initialR
                   <TableCell className={`w-full whitespace-normal px-4 ${compact ? "py-1.5" : "py-3"}`}>
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold text-foreground">
                       {frustration && <span><span className="mr-1 text-destructive">Frustration</span>{frustration}</span>}
-                      {opportunity && <span><span className="mr-1 text-primary">Opportunité</span>{opportunity}</span>}
+                      {opportunity && <span><span className="mr-1 text-brand">Opportunité</span>{opportunity}</span>}
                       {!frustration && !opportunity && <span>{review.title || "Avis client"}</span>}
                     </div>
                     <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[13px]">
@@ -281,7 +280,7 @@ export function ReviewFeed({ reviews, totalReviews, sources, projectId, initialR
           {selectedReview && (
             <>
               <SheetHeader className="border-b border-border px-6 py-5">
-                <p className="text-xs font-medium uppercase tracking-wide text-primary">Inspection de l’avis</p>
+                <p className="text-xs font-medium uppercase tracking-wide text-brand">Inspection de l’avis</p>
                 <SheetTitle className="pr-8 text-xl font-semibold text-foreground">
                   {selectedReview.title || selectedReview.analysis?.key_frustration || "Avis client"}
                 </SheetTitle>
@@ -335,7 +334,7 @@ export function ReviewFeed({ reviews, totalReviews, sources, projectId, initialR
                       )}
                       {(selectedReview.analysis.intent || selectedReview.analysis.emotion || selectedReview.analysis.urgency || selectedReview.analysis.severity !== undefined || selectedReview.analysis.actionability) && (
                         <dl className="grid grid-cols-2 gap-3 border-t border-border pt-4 text-sm">
-                          {selectedReview.analysis.intent && <div><dt className="text-xs text-muted-foreground">Intention</dt><dd className="mt-1"><Badge variant="outline" className="border-primary/25 bg-accent text-primary">{({ complaint: "Réclamation", praise: "Éloge", suggestion: "Suggestion", question: "Question", churn_risk: "Risque de départ", comparison: "Comparaison" } as Record<string, string>)[selectedReview.analysis.intent] ?? selectedReview.analysis.intent}</Badge></dd></div>}
+                          {selectedReview.analysis.intent && <div><dt className="text-xs text-muted-foreground">Intention</dt><dd className="mt-1"><Badge variant="outline" className="border-brand/25 bg-accent text-brand">{({ complaint: "Réclamation", praise: "Éloge", suggestion: "Suggestion", question: "Question", churn_risk: "Risque de départ", comparison: "Comparaison" } as Record<string, string>)[selectedReview.analysis.intent] ?? selectedReview.analysis.intent}</Badge></dd></div>}
                           {selectedReview.analysis.emotion && <div><dt className="text-xs text-muted-foreground">Émotion</dt><dd className="mt-1 font-medium text-foreground">{{joy:"Joie",satisfaction:"Satisfaction",disappointment:"Déception",frustration:"Frustration",anger:"Colère",neutral:"Neutre"}[selectedReview.analysis.emotion]}</dd></div>}
                           {selectedReview.analysis.urgency && <div><dt className="text-xs text-muted-foreground">Urgence</dt><dd className="mt-1 font-medium text-foreground">{{low:"Faible",medium:"Modérée",high:"Élevée"}[selectedReview.analysis.urgency]}</dd></div>}
                           {selectedReview.analysis.severity !== undefined && <div><dt className="text-xs text-muted-foreground">Sévérité</dt><dd className="mt-1"><Badge variant="outline" className={selectedReview.analysis.severity >= 3 ? "border-destructive/25 bg-destructive/10 text-destructive" : "border-warning/25 bg-warning/10 text-warning"}>{selectedReview.analysis.severity}/4</Badge></dd></div>}

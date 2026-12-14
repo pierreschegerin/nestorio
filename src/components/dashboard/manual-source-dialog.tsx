@@ -132,7 +132,7 @@ export function ManualSourceDialog({ projectId, platform, onAdded }: ManualSourc
             variant="ghost"
             size="sm"
             aria-label={`Disponible · Ajouter un lien ${name}`}
-            className="h-8 rounded-full bg-primary/10 px-2.5 text-xs text-primary hover:bg-primary/20 hover:text-primary @md:h-6"
+            className="h-8 rounded-full bg-muted px-2.5 text-xs text-foreground hover:bg-accent @md:h-6"
           >
             <Plus aria-hidden="true" />
             Disponible

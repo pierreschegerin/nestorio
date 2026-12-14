@@ -15,3 +15,26 @@ export interface ProjectSettings {
   immediate_alerts_enabled: boolean;
   compact_review_feed: boolean;
 }
+
+export const whatsappTriggers = ["all", "critical"] as const;
+export type WhatsAppTrigger = (typeof whatsappTriggers)[number];
+
+export const assistantTones = ["warm", "brief", "polished"] as const;
+export type AssistantTone = (typeof assistantTones)[number];
+
+export interface RestaurantPreferences {
+  whatsapp_enabled: boolean;
+  whatsapp_country: import("libphonenumber-js").CountryCode;
+  whatsapp_phone: string | null;
+  whatsapp_trigger: WhatsAppTrigger;
+  whatsapp_two_bubbles: boolean;
+  ai_tone: AssistantTone;
+  ai_signature: string;
+}
+
+export interface RestaurantSettingsProps {
+  projectId: string;
+  initialPreferences: RestaurantPreferences;
+  googleUrl: string | null;
+  countries: { code: RestaurantPreferences["whatsapp_country"]; name: string; dial: string }[];
+}

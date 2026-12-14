@@ -21,8 +21,8 @@ export function ThemeFilterButton({ theme }: ThemeFilterButtonProps) {
       onClick={() => startTransition(() => { void setTheme(theme); })}
       className="group flex w-full items-center justify-between gap-3 text-left transition-transform active:scale-95"
     >
-      <span className="font-medium text-primary group-hover:text-primary">{theme}</span>
-      <ArrowRight aria-hidden="true" className="size-4 text-primary transition-transform group-hover:translate-x-0.5" />
+      <span className="font-medium text-brand group-hover:text-brand">{theme}</span>
+      <ArrowRight aria-hidden="true" className="size-4 text-brand transition-transform group-hover:translate-x-0.5" />
     </button>
   );
 }

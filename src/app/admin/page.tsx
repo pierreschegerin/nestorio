@@ -39,14 +39,14 @@ export default function AdminPage() {
   }
 
   const statCards = overview ? [
-    { label: "Clients inscrits", value: overview.total_users, icon: Users, color: "text-primary bg-accent" },
+    { label: "Clients inscrits", value: overview.total_users, icon: Users, color: "text-brand bg-accent" },
     { label: "Sources enregistrées", value: overview.total_sources, icon: Star, color: "text-warning bg-warning/10" },
     { label: "Avis analysés", value: overview.total_analyzed_reviews, icon: MessageSquare, color: "text-success bg-success/10" },
   ] : [];
 
   return (
     <main className="mx-auto max-w-7xl space-y-8 px-5 py-8 sm:px-8">
-      <header><p className="flex items-center gap-2 text-sm font-medium text-primary"><ShieldCheck className="size-4" />Console sécurisée</p><h1 className="mt-2 text-3xl font-semibold tracking-tight text-foreground">Administration</h1><p className="mt-2 text-sm text-muted-foreground">Vue globale des comptes, sources et avis analysés.</p></header>
+      <header><p className="flex items-center gap-2 text-sm font-medium text-brand"><ShieldCheck className="size-4" />Console sécurisée</p><h1 className="mt-2 text-3xl font-semibold tracking-tight text-foreground">Administration</h1><p className="mt-2 text-sm text-muted-foreground">Vue globale des comptes, sources et avis analysés.</p></header>
       {error && <p role="alert" className="rounded-xl border border-destructive/25 bg-destructive/10 px-4 py-3 text-sm text-destructive">{error}</p>}
       {loading ? <div role="status" className="flex items-center gap-2 rounded-xl border border-border bg-card p-5 text-sm text-muted-foreground"><LoaderCircle className="size-4 animate-spin" />Chargement de l’administration…</div> : overview && <>
         <section aria-label="Statistiques globales" className="grid gap-4 sm:grid-cols-3">

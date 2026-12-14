@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Brand } from "@/components/brand";
-import { Footer } from "@/components/layout/Footer";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 export default function PublicLayout({
@@ -15,7 +14,7 @@ export default function PublicLayout({
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <Link
             href="/"
-            aria-label="SReview, accueil"
+            aria-label="Nestorio, accueil"
             className="inline-flex min-h-11 items-center rounded-sm"
           >
             <Brand />
@@ -26,7 +25,6 @@ export default function PublicLayout({
       <main id="contenu" className="flex-1">
         {children}
       </main>
-      <Footer />
     </>
   );
 }

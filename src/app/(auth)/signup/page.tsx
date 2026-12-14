@@ -1,5 +1,5 @@
-import { AuthPage } from "@/components/auth/auth-page";
+import { AuthEntry } from "@/components/auth/auth-entry";
 
-export default function SignupPage() {
-  return <AuthPage initialMode="signup" />;
+export default function SignupPage({ searchParams }: PageProps<"/signup">) {
+  return <AuthEntry mode="signup" searchParams={searchParams} />;
 }

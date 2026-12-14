@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import { ContentPage } from "@/components/layout/content-page";
 export const metadata: Metadata = {
-  title: "Guide de démarrage — SReview",
+  title: "Guide de démarrage — Nestorio",
   description:
-    "Les premières étapes pour comprendre vos avis clients avec SReview.",
+    "Les premières étapes pour comprendre vos avis clients avec Nestorio.",
 };
 export default function Page() {
   return (
     <ContentPage
       title="Guide de démarrage"
-      intro="Les premières étapes pour comprendre vos avis clients avec SReview."
+      intro="Les premières étapes pour comprendre vos avis clients avec Nestorio."
       sections={[
         {
           title: "1. Créez votre espace",

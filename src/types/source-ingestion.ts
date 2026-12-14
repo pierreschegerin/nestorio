@@ -2,6 +2,13 @@ export type ApifyReviewPlatform = "google_maps" | "tripadvisor" | "app_store" | 
 export type ReviewSourcePlatform = ApifyReviewPlatform | "trustpilot";
 export type SupportedSourcePlatform = "google" | "tripadvisor" | "appstore" | "google_play" | "trustpilot";
 
+export interface ApifyReviewSource {
+  platform: ApifyReviewPlatform;
+  url: string;
+  country?: string;
+  placeId?: string;
+}
+
 export interface NormalizedReview {
   externalId: string;
   platform: ReviewSourcePlatform;

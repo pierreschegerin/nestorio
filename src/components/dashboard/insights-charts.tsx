@@ -85,18 +85,18 @@ export function InsightsCharts({ dailyTrend, themeSentiment, feed }: InsightsCha
               <XAxis type="number" allowDecimals={false} tick={{ fill: "var(--muted-foreground)", fontSize: 11 }} tickLine={false} axisLine={false} />
               <YAxis type="category" dataKey="theme" width={160} tickFormatter={(value: string) => getCategoryLabel(value)} tick={{ fill: "var(--muted-foreground)", fontSize: 11 }} tickLine={false} axisLine={false} />
               <Tooltip cursor={{ fill: "var(--muted)", fillOpacity: 0.6 }} labelFormatter={value=>getCategoryLabel(String(value))} contentStyle={{ borderRadius: 12, borderColor: "var(--border)", background:"var(--card)", color:"var(--foreground)", fontSize: 12 }} />
-              <Bar dataKey="positive" name="Positif" stackId="sentiment" fill="var(--success)" />
-              <Bar dataKey="neutral" name="Neutre" stackId="sentiment" fill="var(--warning)" />
-              <Bar dataKey="negative" name="Négatif" stackId="sentiment" fill="var(--destructive)" radius={[0, 5, 5, 0]} />
+              <Bar dataKey="positive" name="Positif" stackId="sentiment" fill="var(--chart-3)" />
+              <Bar dataKey="neutral" name="Neutre" stackId="sentiment" fill="var(--chart-4)" />
+              <Bar dataKey="negative" name="Négatif" stackId="sentiment" fill="var(--chart-5)" radius={[0, 5, 5, 0]} />
             </BarChart>
           </ResponsiveContainer>
         ) : (
           <div className="flex h-[280px] items-center justify-center rounded-lg bg-muted/40 px-6 text-center text-sm text-muted-foreground">Aucun thème analysé sur cette sélection.</div>
         )}
         <div className="mt-2 flex justify-center gap-4 text-xs text-muted-foreground">
-          <span className="inline-flex items-center gap-1.5"><i className="size-2 rounded-full bg-success" />Positif</span>
-          <span className="inline-flex items-center gap-1.5"><i className="size-2 rounded-full bg-warning" />Neutre</span>
-          <span className="inline-flex items-center gap-1.5"><i className="size-2 rounded-full bg-destructive" />Négatif</span>
+          <span className="inline-flex items-center gap-1.5"><i className="size-2 rounded-full bg-chart-3" />Positif</span>
+          <span className="inline-flex items-center gap-1.5"><i className="size-2 rounded-full bg-chart-4" />Neutre</span>
+          <span className="inline-flex items-center gap-1.5"><i className="size-2 rounded-full bg-chart-5" />Négatif</span>
         </div>
       </motion.div>
     </div>

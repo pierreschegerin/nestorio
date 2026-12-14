@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ContentPage } from "@/components/layout/content-page";
 export const metadata: Metadata = {
-  title: "Support & centre d’aide — SReview",
+  title: "Support & centre d’aide — Nestorio",
   description:
     "Une aide directe pour vos sources, vos analyses et votre compte.",
 };

@@ -28,7 +28,7 @@ import { useWorkspace } from "./workspace-context";
 const platformStatus = {
   connected: { label: "Connectée", Icon: Check, color: "bg-success/10 text-success" },
   upcoming: { label: "À venir", Icon: Clock3, color: "bg-muted text-muted-foreground" },
-  available: { label: "Disponible", Icon: Plus, color: "bg-primary/10 text-primary" },
+  available: { label: "Disponible", Icon: Plus, color: "bg-muted text-foreground" },
   loading: { label: "Vérification…", Icon: LoaderCircle, color: "bg-muted text-muted-foreground" },
   unknown: { label: "État inconnu", Icon: CircleAlert, color: "bg-muted text-muted-foreground" },
 };
@@ -193,7 +193,7 @@ export function SourceInventory() {
             </p>
           ) : !sources.length ? (
             <p className="flex items-start gap-3 px-4 py-4 text-sm text-muted-foreground">
-              <Plug aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-primary" />
+              <Plug aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-brand" />
               Choisissez une plateforme ci-dessus pour ajouter son lien.
             </p>
           ) : (

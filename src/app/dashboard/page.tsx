@@ -9,17 +9,14 @@ import { getProjectDashboardData } from "@/lib/services/dashboard";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import { SourceImportToast } from "@/components/dashboard/source-import-toast";
+import { AttachAudit } from "@/components/dashboard/attach-audit";
+import { parseAuditPlaceId } from "@/lib/audit/paths";
+import { getSavedAudit } from "@/lib/audit/saved-audit";
 
 interface DashboardPageProps {
   searchParams: Promise<{
     projectId?: string;
-    start_date?: string;
-    end_date?: string;
-    source_id?: string;
-    sentiment?: string;
-    theme?: string;
-    search?: string;
-    sourceImport?: string;
+    placeId?: string;
     access?: string;
   }>;
 }
@@ -40,16 +37,10 @@ function DashboardUnavailable() {
 export default async function DashboardPage({
   searchParams,
 }: DashboardPageProps) {
-  const {
-    projectId,
-    start_date,
-    end_date,
-    source_id,
-    sentiment,
-    theme,
-    search,
-    access,
-  } = await searchParams;
+  const { projectId, placeId, access } = await searchParams;
+
+  const auditPlaceId = parseAuditPlaceId(placeId);
+  if (auditPlaceId) return <AttachAudit key={auditPlaceId} placeId={auditPlaceId} />;
 
   if (!projectId) {
     const supabase = await createClient();
@@ -117,14 +108,10 @@ export default async function DashboardPage({
     );
   }
 
-  const dashboard = await getProjectDashboardData(projectId, {
-    start_date,
-    end_date,
-    source_id,
-    sentiment,
-    theme,
-    search,
-  }).catch(() => null);
+  const [dashboard, audit] = await Promise.all([
+    getProjectDashboardData(projectId).catch(() => null),
+    getSavedAudit(projectId).catch(() => null),
+  ]);
   if (!dashboard) return <DashboardUnavailable />;
   return (
     <main className="app-page">
@@ -132,15 +119,7 @@ export default async function DashboardPage({
       {access === "denied" && (
         <p role="alert">Cette section est réservée aux administrateurs.</p>
       )}
-      <Overview
-        data={dashboard}
-        projectId={projectId}
-        end={
-          end_date && Number.isFinite(Date.parse(end_date))
-            ? end_date
-            : new Date().toISOString()
-        }
-      />
+      <Overview data={dashboard} projectId={projectId} audit={audit} />
     </main>
   );
 }

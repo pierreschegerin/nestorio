@@ -1,3 +1,4 @@
+import { readServerEvents } from "@/lib/server-events";
 import type {
   SourceIngestionInput,
   SourceIngestionProgress,
@@ -52,31 +53,12 @@ export async function ingestSources(
     const data = await response.json().catch(() => ({}));
     throw new Error(data.error?.message || "Synchronisation impossible.");
   }
-  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
-  let buffer = "";
   let result: SourceIngestionResult | null = null;
-  try {
-    while (true) {
-      const { value, done } = await reader.read();
-      if (done) break;
-      buffer += value;
-      const frames = buffer.split("\n\n");
-      buffer = frames.pop() ?? "";
-      for (const frame of frames) {
-        const line = frame.split("\n").find((s) => s.startsWith("data: "));
-        if (!line) continue;
-        const event = JSON.parse(line.slice(6)) as
-          | SourceIngestionProgress
-          | SourceIngestionResult
-          | { type: "error"; message?: string };
-        if (event.type === "error")
-          throw new Error(event.message || "Synchronisation interrompue.");
-        if (event.type === "progress") onProgress?.(event);
-        if (event.type === "complete") result = event;
-      }
-    }
-  } finally {
-    reader.releaseLock();
+  type IngestionEvent = SourceIngestionProgress | SourceIngestionResult | { type: "error"; message?: string };
+  for await (const event of readServerEvents<IngestionEvent>(response.body)) {
+    if (event.type === "error") throw new Error(event.message || "Synchronisation interrompue.");
+    if (event.type === "progress") onProgress?.(event);
+    if (event.type === "complete") result = event;
   }
   if (!result) throw new Error("La collecte a été interrompue.");
   return result;

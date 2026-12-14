@@ -1,7 +1,8 @@
+import { auditHref } from "@/config/site";
 import type { FooterSection } from "@/types/footer";
 
 export const footerConfig = {
-  name: "SReview",
+  name: "Nestorio",
   baseline:
     "L’intelligence des avis clients pour repérer ce qui vous coûte des étoiles et améliorer votre note globale.",
   email: "contact@reviewpulse.fr",
@@ -27,10 +28,10 @@ export const footerConfig = {
     {
       title: "Produit",
       links: [
-        { label: "Fonctionnalités", href: "/#fonctionnalites" },
-        { label: "Démo live", href: "/#demo" },
-        { label: "Tarifs", href: "/#tarifs" },
-        { label: "Sources supportées", href: "/#sources" },
+        { label: "Fonctionnement", href: "/#fonctionnalites" },
+        { label: "Simulateur", href: "/#demo" },
+        { label: "Tarif", href: "/#tarifs" },
+        { label: "Audit gratuit", href: auditHref },
         { label: "Nouveautés / Changelog", href: "/changelog" },
       ],
     },
@@ -38,6 +39,7 @@ export const footerConfig = {
       title: "Ressources & aide",
       links: [
         { label: "FAQ", href: "/#faq" },
+        { label: "Blog", href: "/blog" },
         { label: "Guide de démarrage", href: "/guide-demarrage" },
         { label: "Support & centre d’aide", href: "/aide" },
         {

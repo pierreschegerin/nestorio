@@ -181,7 +181,7 @@ export function AddSourceDialog({ projectId }: AddSourceDialogProps) {
             </Button>
           </div>
           {isSubmitting && progressMessage && (
-            <p role="status" aria-live="polite" className="flex items-center gap-2 text-sm text-primary">
+            <p role="status" aria-live="polite" className="flex items-center gap-2 text-sm text-brand">
               <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />{progressMessage}
             </p>
           )}

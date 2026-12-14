@@ -53,7 +53,7 @@ export function ImpactMatrix({
                             href={
                               feed + "&theme=" + encodeURIComponent(t.theme)
                             }
-                            className="flex items-center justify-between gap-2 py-1 text-sm hover:text-primary"
+                            className="flex items-center justify-between gap-2 py-1 text-sm hover:text-brand"
                           >
                             <span>{getCategoryLabel(t.theme)}</span>
                             <small className="shrink-0">

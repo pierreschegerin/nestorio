@@ -10,10 +10,6 @@ export interface FooterSection {
   links: FooterLink[];
 }
 
-export interface FooterProps {
-  className?: string;
-}
-
 export interface ContentSection {
   title: string;
   paragraphs: string[];

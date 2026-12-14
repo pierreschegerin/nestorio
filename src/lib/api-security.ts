@@ -44,7 +44,8 @@ export function withApiSecurity(
       }
 
       if (mutation && request.body) {
-        if (request.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== "application/json") {
+        const isJson = request.headers.get("content-type")?.split(";")[0].trim().toLowerCase() === "application/json";
+        if (!isJson && !options.allowEmptyBody) {
           return failure(415, "INVALID_CONTENT_TYPE", "Un corps application/json est requis.");
         }
         const maximum = options.maxBodyBytes ?? 64 * 1024;
@@ -56,6 +57,10 @@ export function withApiSecurity(
           const part = await reader.read();
           if (part.done) break;
           length += part.value.byteLength;
+          if (!isJson && length > 0) {
+            await reader.cancel();
+            return failure(415, "INVALID_CONTENT_TYPE", "Un corps application/json est requis.");
+          }
           if (length > maximum) {
             await reader.cancel();
             return failure(413, "PAYLOAD_TOO_LARGE", "Corps de requête trop volumineux.");
@@ -64,7 +69,7 @@ export function withApiSecurity(
         }
         request = new Request(request.url, {
           method: request.method, headers: request.headers,
-          body: Buffer.concat(chunks), signal: request.signal,
+          body: options.allowEmptyBody && length === 0 ? null : Buffer.concat(chunks), signal: request.signal,
         });
       }
 

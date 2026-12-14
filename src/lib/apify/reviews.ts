@@ -1,17 +1,19 @@
-import type { NormalizedReview, ApifyReviewPlatform } from "@/types/source-ingestion";
+import type { NormalizedReview, ApifyReviewPlatform, ApifyReviewSource } from "@/types/source-ingestion";
 
 export function apifyReviewJob(
-  source: { platform: ApifyReviewPlatform; url: string; country?: string },
+  source: ApifyReviewSource,
   lastScrapedAt: string | null,
   limit: number,
 ) {
-  const { platform, url, country = "fr" } = source;
+  const { platform, url, country = "fr", placeId } = source;
   const since = lastScrapedAt ? calendarDate(lastScrapedAt) : undefined;
   if (platform === "google_maps") {
     return {
       actor: "compass/google-maps-reviews-scraper",
       input: {
-        startUrls: [{ url }],
+        ...(placeId && /^(ChIJ|GhIJ)[A-Za-z0-9_-]{23}$/.test(placeId)
+          ? { placeIds: [placeId] }
+          : { startUrls: [{ url }] }),
         maxReviews: limit,
         reviewsSort: "newest",
         language: "fr",
@@ -91,7 +93,9 @@ function normalizeReview(value: unknown, platform: ApifyReviewPlatform): Normali
   };
 }
 
-export function normalizeApifyReviews(items: unknown[], platform: ApifyReviewPlatform, limit: number) {
+export function normalizeApifyReviews(
+  items: unknown[], platform: ApifyReviewPlatform, limit: number, expectedPlaceId?: string,
+) {
   const reviews = new Map<string, NormalizedReview>();
   let invalid = 0;
   let googlePlaceId: string | null = null;
@@ -106,7 +110,11 @@ export function normalizeApifyReviews(items: unknown[], platform: ApifyReviewPla
       }
       // Historical Google search URLs can match multiple places.
       if (platform === "google_maps") {
-        const placeId = asText(asRecord(candidate).placeId);
+        const placeId = asText(asRecord(candidate).placeId) ?? (expectedPlaceId ? asText(row.placeId) : null);
+        if (expectedPlaceId && placeId !== expectedPlaceId) {
+          invalid++;
+          continue;
+        }
         googlePlaceId ??= placeId;
         if (placeId && googlePlaceId !== placeId) continue;
       }

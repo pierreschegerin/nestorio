@@ -3,11 +3,13 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { generateReply } from "@/lib/llm/generate-reply";
 import { tones } from "@/lib/constants/demo";
+import { assistantToneLabels } from "@/lib/restaurant-preferences";
+import { assistantTones } from "@/types/settings";
 
 const schema = z.strictObject({
   rating: z.number().int().min(1).max(5),
   content: z.string().trim().min(1).max(8000),
-  tone: z.enum(tones).default("Professionnel"),
+  tone: z.enum(tones).optional(),
   projectId: z.string().uuid().optional(),
   frustration: z.string().max(1000).nullish(),
   featureRequested: z.string().max(1000).nullish(),
@@ -32,12 +34,13 @@ async function handlePOST(request: Request) {
     const { content, rating, tone, projectId, frustration, featureRequested } =
       result.data;
     let guidance = "";
+    let replyTone: string = tone ?? "Professionnel";
+    let signature = "";
     if (projectId) {
-      const { data, error } = await db
-        .from("projects")
-        .select("custom_ai_prompt")
-        .eq("id", projectId)
-        .maybeSingle();
+      const [{ data, error }, { data: preferences }] = await Promise.all([
+        db.from("projects").select("custom_ai_prompt").eq("id", projectId).maybeSingle(),
+        db.from("restaurants").select("ai_tone, ai_signature").eq("project_id", projectId).maybeSingle(),
+      ]);
       if (error || !data)
         return Response.json(
           {
@@ -47,6 +50,9 @@ async function handlePOST(request: Request) {
           { status: 404 },
         );
       guidance = data.custom_ai_prompt ?? "";
+      const savedTone = z.enum(assistantTones).safeParse(preferences?.ai_tone).data;
+      if (!tone && savedTone) replyTone = assistantToneLabels[savedTone];
+      if (typeof preferences?.ai_signature === "string") signature = preferences.ai_signature.trim();
     }
     const context = [
       content,
@@ -55,9 +61,10 @@ async function handlePOST(request: Request) {
     ]
       .filter(Boolean)
       .join("\n");
+    const reply = await generateReply(context, rating, replyTone, guidance);
     return Response.json({
       success: true,
-      reply: await generateReply(context, rating, tone, guidance),
+      reply: signature && !reply.endsWith(signature) ? `${reply}\n\n${signature}` : reply,
     });
   } catch {
     return Response.json(

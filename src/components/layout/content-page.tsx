@@ -11,8 +11,8 @@ export function ContentPage({
   return (
     <article className="mx-auto flex w-full max-w-3xl flex-col gap-8 px-4 py-12 sm:px-6 sm:py-16">
       <header className="flex flex-col gap-4">
-        <p className="text-xs font-medium uppercase tracking-wider text-primary">
-          SReview · {draft ? "Informations légales" : "Ressources"}
+        <p className="text-xs font-medium uppercase tracking-wider text-brand">
+          Nestorio · {draft ? "Informations légales" : "Ressources"}
         </p>
         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
           {title}
@@ -48,7 +48,7 @@ export function ContentPage({
         Une question ?{" "}
         <a
           href={`mailto:${footerConfig.email}`}
-          className="inline-flex min-h-11 items-center rounded-sm text-primary underline underline-offset-4"
+          className="inline-flex min-h-11 items-center rounded-sm text-brand underline underline-offset-4"
         >
           {footerConfig.email}
         </a>

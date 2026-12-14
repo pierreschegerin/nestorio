@@ -2,6 +2,7 @@ import "server-only";
 
 import { generateText } from "ai";
 import { createGoogle } from "@ai-sdk/google";
+import { getGeminiApiKey } from "./gemini";
 
 export async function generateReply(
   content: string,
@@ -9,10 +10,7 @@ export async function generateReply(
   tone: string,
   guidance = "",
 ) {
-  const apiKey =
-    process.env.GEMINI_API_KEY ??
-    process.env.GOOGLE_API_KEY ??
-    process.env.GOOGLE_GENERATIVE_AI_API_KEY;
+  const apiKey = getGeminiApiKey();
   if (!apiKey) throw new Error("Génération indisponible");
   const google = createGoogle({ apiKey });
   const result = await generateText({

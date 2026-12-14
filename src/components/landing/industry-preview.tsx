@@ -93,21 +93,16 @@ function ReviewAnalysis({ sector }: { sector: PreviewSector }) {
           preserveAspectRatio="none"
         >
           <defs>
-            <linearGradient id="preview-line">
-              <stop stopColor="#aa8cff" />
-              <stop offset=".55" stopColor="#ef85bb" />
-              <stop offset="1" stopColor="var(--pulse-coral)" />
-            </linearGradient>
             <linearGradient id="preview-fill" x1="0" x2="0" y1="0" y2="1">
-              <stop stopColor="var(--pulse-rose)" stopOpacity=".25" />
-              <stop offset="1" stopColor="var(--pulse-rose)" stopOpacity="0" />
+              <stop stopColor="var(--palette-sun)" stopOpacity=".25" />
+              <stop offset="1" stopColor="var(--palette-sun)" stopOpacity="0" />
             </linearGradient>
           </defs>
           {[23, 52, 81].map((y) => (
             <path
               key={y}
               d={`M0,${y}h412`}
-              stroke="#fff"
+              stroke="var(--on-ink)"
               strokeOpacity=".13"
               strokeDasharray="3 5"
             />
@@ -118,7 +113,7 @@ function ReviewAnalysis({ sector }: { sector: PreviewSector }) {
             pathLength={1}
             d={path}
             fill="none"
-            stroke="url(#preview-line)"
+            stroke="var(--palette-sun)"
             strokeWidth="3"
           />
           <circle
@@ -126,7 +121,7 @@ function ReviewAnalysis({ sector }: { sector: PreviewSector }) {
             cy={points.at(-1)?.[1]}
             r="4"
             fill="var(--ink)"
-            stroke="var(--pulse-coral)"
+            stroke="var(--palette-sun)"
             strokeWidth="3"
           />
         </svg>

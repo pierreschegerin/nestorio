@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import { withApiSecurity } from "@/lib/api-security";
 import { collectApifyReviews, isMockScraperEnabled } from "@/lib/apify/client";
-import { analyzeReview, toAnalysisResultRow } from "@/lib/llm/analyze-review";
+import { analyzePendingReviews } from "@/lib/sources/analyze-pending-reviews";
 import { mockTrustpilotReviews, scrapeTrustpilotReviews, TrustpilotScrapeError } from "@/lib/scrapers/trustpilot";
 import { normalizeReviewSourceUrl } from "@/lib/sources/normalize-url";
 import { MAX_REVIEWS_PER_COLLECTION, MIN_REVIEWS_PER_COLLECTION } from "@/lib/sources/review-limit";
@@ -154,7 +154,7 @@ async function handlePOST(request: Request) {
         const imported = successes.reduce((total, result) => total + result.imported, 0);
         const analysis = isMockScraperEnabled()
           ? { analyzed: 0, analysisPending: imported > 0 }
-          : await analyzePending(successes.map(({ source }) => source), imported, signal, send);
+          : await analyzePendingReviews(db, successes.map(({ source }) => source), { signal, onProgress: send });
         send({ type: "complete", imported, ...analysis });
       } catch (error) {
         console.error("[source-ingestion] Synchronisation interrompue", { projectId, error });
@@ -175,38 +175,6 @@ async function handlePOST(request: Request) {
     }).select("id").single();
     if (error) throw error;
     return data.id as string;
-  }
-
-  async function analyzePending(
-    sourceIds: string[],
-    imported: number,
-    signal: AbortSignal,
-    send: (event: SourceIngestionProgress) => void,
-  ) {
-    let analyzed = 0;
-    try {
-      const { data, error } = await db.from("reviews")
-        .select("id,rating,text,content,analysis_results()")
-        .in("source_id", sourceIds).is("analysis_results", null)
-        .order("created_at").order("id").limit(101);
-      if (error) throw error;
-      const batch = data.slice(0, 100);
-      for (const review of batch) {
-        signal.throwIfAborted();
-        const text = review.text?.trim() || review.content?.trim() || "(Aucun commentaire)";
-        const analysis = await analyzeReview(text, review.rating, "gemini-3.5-flash-lite", signal);
-        const saved = await db.from("analysis_results")
-          .upsert(toAnalysisResultRow(review.id, analysis), { onConflict: "review_id", ignoreDuplicates: true })
-          .select("id");
-        if (saved.error) throw saved.error;
-        analyzed += saved.data.length;
-        send({ type: "progress", phase: "analysis", completed: analyzed, total: batch.length, message: `${analyzed} avis analysés.` });
-      }
-      return { analyzed, analysisPending: data.length > batch.length };
-    } catch (error) {
-      console.error("[source-ingestion] Analyse en attente après collecte", { projectId, sourceIds, imported, error });
-      return { analyzed, analysisPending: true };
-    }
   }
 
   return new Response(stream, {

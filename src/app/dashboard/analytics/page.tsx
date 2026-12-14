@@ -115,7 +115,7 @@ export default async function AnalyticsPage({
               <Link
                 key={p}
                 aria-current={active ? "page" : undefined}
-                className={`rounded px-3 py-1.5 text-xs ${active ? "bg-[var(--brand-soft)] text-primary" : "text-muted-foreground"}`}
+                className={`rounded px-3 py-1.5 text-xs ${active ? "bg-[var(--brand-soft)] text-brand" : "text-muted-foreground"}`}
                 href={"/dashboard/analytics?" + base + "&period=" + p}
               >
                 {p === "all" ? "Tout" : p + " j"}

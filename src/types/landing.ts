@@ -1,4 +1,11 @@
 import type { LucideIcon } from "lucide-react";
+import type { ReactNode } from "react";
+
+export interface EstablishmentSearchProps {
+  examplePlaceId: string;
+  children: ReactNode;
+  photo: ReactNode;
+}
 
 export interface PreviewSector {
   label: string;

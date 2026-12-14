@@ -1,0 +1,2 @@
+export const PLACES_MIN_INPUT_LENGTH = 3;
+export const PLACES_MAX_INPUT_LENGTH = 200;

@@ -27,6 +27,10 @@
   --color-ink: var(--ink);
   --color-on-ink: var(--on-ink);
   --color-on-ink-muted: var(--on-ink-muted);
+  --color-brand: var(--brand);
+  --color-sun: var(--palette-sun);
+  --color-rating: var(--rating);
+  --color-primary-hover: var(--primary-hover);
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-ring: var(--ring);
@@ -56,90 +60,87 @@
 
 :root {
   color-scheme: light;
-  --ink: #191429;
-  --on-ink: #faf7ff;
-  --on-ink-muted: #c9c1d9;
-  --pulse-violet: #6444df;
-  --pulse-rose: #ee537d;
-  --pulse-coral: #ff8766;
-  --pulse-gradient: linear-gradient(105deg, var(--pulse-violet), #b955ae 48%, var(--pulse-rose) 73%, var(--pulse-coral));
-  --background: #faf9f5;
-  --foreground: #221938;
-  --card: #fffefb;
+  --palette-paper: #FAF8F5;
+  --palette-sun: #FFD23F;
+  --palette-charcoal: #18181B;
+  --ink: var(--palette-charcoal);
+  --on-ink: var(--palette-paper);
+  --on-ink-muted: color-mix(in srgb, var(--on-ink) 82%, var(--ink));
+  --pulse-gradient: linear-gradient(105deg, color-mix(in srgb, var(--palette-sun) 82%, var(--ink)), var(--palette-sun));
+  --background: var(--palette-paper);
+  --foreground: var(--ink);
+  --card: var(--palette-paper);
   --popover: var(--card);
   --card-foreground: var(--foreground);
   --popover-foreground: var(--foreground);
-  --primary: #5738bd;
-  --primary-foreground: #fff;
-  --brand: var(--primary);
-  --brand-soft: #efeafa;
-  --muted: #f0edf3;
-  --muted-foreground: #665f72;
+  --primary: var(--palette-sun);
+  --primary-hover: color-mix(in srgb, var(--primary) 92%, var(--ink));
+  --primary-foreground: var(--ink);
+  --brand: var(--ink);
+  --brand-soft: color-mix(in srgb, var(--ink) 10%, var(--background));
+  --muted: color-mix(in srgb, var(--ink) 6%, var(--background));
+  --muted-foreground: color-mix(in srgb, var(--ink) 74%, var(--on-ink));
   --secondary: var(--muted);
   --secondary-foreground: var(--foreground);
   --accent: var(--brand-soft);
-  --accent-foreground: var(--primary);
-  --border: #e0dae4;
-  --input: #c6becf;
-  --ring: var(--primary);
-  --destructive: #a62e53;
-  --success: #226b53;
-  --warning: #88540f;
-  --chart-1: #6642cb;
-  --chart-2: #ac4c69;
-  --chart-3: var(--success);
-  --chart-4: #80778d;
+  --accent-foreground: var(--foreground);
+  --border: color-mix(in srgb, var(--ink) 15%, var(--card));
+  --input: color-mix(in srgb, var(--ink) 55%, var(--card));
+  --ring: var(--ink);
+  --destructive: var(--ink);
+  --success: var(--muted-foreground);
+  --warning: color-mix(in srgb, var(--palette-sun) 39%, var(--ink));
+  --rating: var(--ink);
+  --chart-1: color-mix(in srgb, var(--palette-sun) 55%, var(--ink));
+  --chart-2: var(--palette-sun);
+  --chart-3: var(--chart-1);
+  --chart-4: var(--muted-foreground);
   --chart-5: var(--destructive);
-  --sidebar: #f5f2f7;
+  --sidebar: var(--background);
   --sidebar-foreground: var(--foreground);
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: var(--brand-soft);
-  --sidebar-accent-foreground: var(--primary);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
-  --dot: #d7d0dc;
+  --dot: color-mix(in srgb, var(--ink) 15%, transparent);
   --radius: 0.75rem;
 }
 
 .dark {
   color-scheme: dark;
-  --background: #151221;
-  --foreground: #f7f2fb;
-  --card: #201b2f;
-  --primary: #c3adff;
-  --primary-foreground: #201434;
-  --brand-soft: #39294e;
-  --muted: #2c263a;
-  --muted-foreground: #bcb3c9;
-  --border: #41394e;
-  --input: #60546e;
-  --destructive: #ff9aaf;
-  --success: #87d9b8;
-  --warning: #efbf7c;
-  --chart-1: #bd9cff;
-  --chart-2: #ff9988;
-  --chart-4: #a69ab8;
-  --sidebar: #1b1729;
-  --dot: #3a324b;
+  --background: var(--ink);
+  --foreground: var(--on-ink);
+  --card: color-mix(in srgb, var(--on-ink) 5%, var(--ink));
+  --brand: var(--palette-sun);
+  --brand-soft: color-mix(in srgb, var(--on-ink) 13%, var(--ink));
+  --muted: color-mix(in srgb, var(--on-ink) 9%, var(--ink));
+  --muted-foreground: var(--on-ink-muted);
+  --border: color-mix(in srgb, var(--palette-paper) 20%, var(--card));
+  --input: color-mix(in srgb, var(--palette-paper) 46%, var(--card));
+  --ring: var(--palette-sun);
+  --destructive: var(--on-ink);
+  --success: var(--on-ink-muted);
+  --warning: var(--palette-sun);
+  --rating: var(--palette-sun);
+  --chart-1: var(--palette-sun);
+  --chart-4: color-mix(in srgb, var(--on-ink) 64%, var(--ink));
+  --sidebar: var(--card);
+  --dot: color-mix(in srgb, var(--on-ink) 19%, transparent);
 }
 
-/* Workspace accents follow the project's saved preference. */
+/* Keep the saved workspace identifiers and map them to the new palette. */
 :root[data-accent="emerald"] {
-  --primary: #146b55;
-  --brand-soft: #e1f3eb;
-}
-:root.dark[data-accent="emerald"] {
-  --primary: #89dfbf;
-  --brand-soft: #203d35;
+  --brand-soft: var(--muted);
+  --sidebar-primary: var(--on-ink);
 }
 :root[data-accent="violet"] {
-  --primary: #82358f;
-  --brand-soft: #f5e6f4;
+  --sidebar-primary: var(--ink);
+  --sidebar-primary-foreground: var(--on-ink);
 }
 :root.dark[data-accent="violet"] {
-  --primary: #e3aaed;
-  --brand-soft: #412642;
+  --sidebar-primary: var(--accent);
 }
 
 @layer base {
@@ -164,8 +165,8 @@
   scroll-padding-top: 6rem;
 }
 ::selection {
-  color: var(--foreground);
-  background: color-mix(in srgb, var(--primary) 25%, var(--card));
+  color: var(--primary-foreground);
+  background: var(--primary);
 }
 .brand-paper {
   background-color: var(--background);
@@ -174,11 +175,21 @@
 }
 .brand-night-panel {
   background-color: var(--ink);
-  background-image: radial-gradient(ellipse at 92% 105%, #70344a66, transparent 55%);
   color: var(--on-ink);
+}
+.brand-night-panel :focus-visible {
+  outline-color: var(--palette-sun);
 }
 body {
   font-variant-numeric: tabular-nums;
+}
+body:has([data-slot="audit-save-bar"]) > [data-slot="footer"] {
+  padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+}
+@media (width < 48rem) {
+  body:has([data-slot="dashboard-navigation"]) > [data-slot="footer"] {
+    padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+  }
 }
 button:not(:disabled),
 summary {
@@ -276,7 +287,7 @@ summary {
   font-weight: 550;
 }
 .app-action:hover {
-  background: color-mix(in srgb, var(--primary) 90%, var(--foreground));
+  background: var(--primary-hover);
 }
 .workspace-header {
   position: sticky;

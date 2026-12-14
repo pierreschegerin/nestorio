@@ -1,70 +1,34 @@
 "use client";
 
+import { Popover } from "@base-ui/react/popover";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { Brand } from "@/components/brand";
-import { CommandPalette } from "./command-palette";
-import { WorkspaceProvider, useWorkspace } from "./workspace-context";
+import { WorkspaceProvider } from "./workspace-context";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
-  BarChart3,
-  LayoutDashboard,
+  Bell,
+  Building2,
+  ChevronDown,
   MessageSquare,
-  Settings,
-  ChevronsUpDown,
-  Menu,
-  ChevronRight,
-  Cable,
+  QrCode,
   LogOut,
   Shield,
   Plus,
   LoaderCircle,
 } from "lucide-react";
 import { parseAsString, useQueryState } from "nuqs";
-import { useState, useEffect, useRef, useTransition, type ReactNode } from "react";
-import { useRouter } from "next/navigation";
+import { useState, useEffect, useRef, type FormEvent } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { useTheme } from "next-themes";
 
-import type { WorkspaceProject } from "@/types/workspace";
-
-interface DashboardShellProps {
-  children: ReactNode;
-  projects: WorkspaceProject[];
-  userLabel: string;
-  userEmail: string;
-  isAdmin: boolean;
-}
+import type { DashboardShellProps } from "@/types/workspace";
 
 const navigation = [
-  {
-    href: "/dashboard",
-    label: "Vue générale",
-    Icon: LayoutDashboard,
-    exact: true,
-  },
-  {
-    href: "/dashboard/reviews",
-    label: "Tous les avis",
-    Icon: MessageSquare,
-    exact: false,
-  },
-  {
-    href: "/dashboard/analytics",
-    label: "Analyses",
-    Icon: BarChart3,
-    exact: false,
-  },
-  { href: "/dashboard/sources", label: "Sources", Icon: Cable, exact: false },
-  {
-    href: "/dashboard/settings",
-    label: "Paramètres",
-    Icon: Settings,
-    exact: false,
-  },
-];
+  { href: "/dashboard", label: "Avis", Icon: MessageSquare },
+  { href: "/dashboard/collect", label: "Collecter", Icon: QrCode },
+  { href: "/dashboard/settings", label: "Alertes", Icon: Bell },
+] as const;
 
 export function DashboardShell(props: DashboardShellProps) {
   const [projectId] = useQueryState("projectId");
@@ -88,37 +52,25 @@ function WorkspaceShell({
 }: DashboardShellProps) {
   const { setTheme } = useTheme();
   const setWorkspaceTheme = useRef(setTheme);
-  const { summary } = useWorkspace();
-  const [mobile, setMobile] = useState(false);
+  const [workspaceOpen, setWorkspaceOpen] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
   const [projectId, setProjectId] = useQueryState(
     "projectId",
     parseAsString.withOptions({ history: "replace", shallow: false }),
   );
-  const projectOptions = projects;
   const [showNewProject, setShowNewProject] = useState(false);
   const [projectName, setProjectName] = useState("");
   const [industry, setIndustry] = useState("");
   const [creatingProject, setCreatingProject] = useState(false);
   const [projectError, setProjectError] = useState<string | null>(null);
-  const [, startTransition] = useTransition();
-  const selectedProject = projectOptions.find(
-    (project) => project.id === projectId,
-  );
-  const initials =
-    userLabel
-      .split(/[\s@._-]+/)
-      .filter(Boolean)
-      .slice(0, 2)
-      .map((part) => part[0]?.toUpperCase())
-      .join("") || "U";
+  const selectedProject = projects.find((project) => project.id === projectId);
 
   useEffect(() => {
     if (
       projectId ||
       !projects[0] ||
-      !["/dashboard/sources", "/dashboard/settings"].includes(pathname)
+      !["/dashboard/sources", "/dashboard/settings/advanced"].includes(pathname)
     )
       return;
     const url = new URL(window.location.href);
@@ -132,7 +84,7 @@ function WorkspaceShell({
     router.refresh();
   }
 
-  async function createProject(event: React.FormEvent<HTMLFormElement>) {
+  async function createProject(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setProjectError(null);
     setCreatingProject(true);
@@ -179,176 +131,128 @@ function WorkspaceShell({
     };
   }, [selectedProject]);
 
-  const sidebar = (selectorId: string) => (
-    <>
-      <Link
-        href={projectId ? "/dashboard?projectId=" + projectId : "/dashboard"}
-        className="mb-7 block px-2"
-      >
-        <Brand />
-      </Link>
-      <label
-        className="mb-1 block px-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground"
-        htmlFor={selectorId}
-      >
-        Établissement
-      </label>
-      <div className="relative mb-2">
-        <select
-          id={selectorId}
-          aria-label="Sélectionner un projet"
-          value={selectedProject?.id ?? projectId ?? ""}
-          onChange={(event) =>
-            startTransition(() => {
-              router.push(
-                pathname +
-                  "?" +
-                  new URLSearchParams({ projectId: event.target.value }),
-              );
-              setMobile(false);
-            })
-          }
-          className="h-9 w-full appearance-none rounded-md border border-border bg-card py-2 pl-2.5 pr-8 text-[13px] font-medium text-foreground outline-none transition focus:border-ring focus:ring-2 focus:ring-ring/20"
-        >
-          {projectOptions.length === 0 && (
-            <option value="">Aucun projet</option>
-          )}
-          {projectOptions.map((project) => (
-            <option key={project.id} value={project.id}>
-              {project.name}
-            </option>
-          ))}
-          {projectId && !selectedProject && (
-            <option value={projectId}>Projet indisponible</option>
-          )}
-        </select>
-        <ChevronsUpDown
-          aria-hidden="true"
-          className="pointer-events-none absolute right-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground"
-        />
-      </div>
-      <button
-        type="button"
-        onClick={() => {
-          setProjectError(null);
-          setMobile(false);
-          setShowNewProject(true);
-        }}
-        className="mb-6 flex h-8 w-full items-center justify-center gap-1.5 rounded-md border border-dashed border-border text-xs font-medium text-muted-foreground transition hover:border-ring hover:text-foreground"
-      >
-        <Plus className="size-3.5" />
-        Nouveau projet
-      </button>
-      <nav aria-label="Navigation principale" className="space-y-0.5">
-        {navigation.map(({ href, label, Icon, exact }) => {
-          const active = exact
-            ? pathname === href
-            : pathname === href || pathname.startsWith(`${href}/`);
-          const destination = projectId
-            ? `${href}?projectId=${encodeURIComponent(projectId)}`
-            : href;
-          return (
-            <Link
-              key={href}
-              href={destination}
-              aria-current={active ? "page" : undefined}
-              title={label}
-              onClick={() => setMobile(false)}
-              className={`flex h-9 items-center gap-2.5 rounded-md px-2.5 text-[13px] transition ${active ? "bg-[var(--brand-soft)] font-semibold text-[var(--brand)]" : "text-muted-foreground hover:bg-background hover:text-foreground"}`}
-            >
-              <Icon aria-hidden="true" className="size-4 shrink-0" />
-              <span className="truncate">{label}</span>
-            </Link>
-          );
-        })}
-        {isAdmin && (
-          <Link
-            href="/admin"
-            aria-current={pathname === "/admin" ? "page" : undefined}
-            className={`flex h-9 items-center gap-2.5 rounded-md px-2.5 text-[13px] transition ${pathname.startsWith("/admin") ? "bg-[var(--brand-soft)] font-semibold text-[var(--brand)]" : "text-muted-foreground hover:bg-background hover:text-foreground"}`}
-          >
-            <Shield aria-hidden="true" className="size-4 shrink-0" />
-            <span>Administration</span>
-          </Link>
-        )}
-      </nav>
-      {projectId && (
-        <Link
-          onClick={() => setMobile(false)}
-          href={"/dashboard/reviews?projectId=" + projectId + "&status=to_do"}
-          className="mt-4 flex items-center justify-between border-t px-3 pt-4 text-xs font-medium text-muted-foreground"
-        >
-          <span>À traiter</span>
-          <b className="rounded bg-muted px-2 py-0.5">
-            {summary?.pending ?? "…"}
-          </b>
-        </Link>
-      )}
-      <div className="absolute inset-x-3 bottom-4 flex items-center gap-2 border-t border-border px-2 pt-4">
-        <span
-          aria-label={`Profil : ${userLabel}`}
-          title={userLabel}
-          className="flex size-7 shrink-0 items-center justify-center rounded-full bg-muted text-[10px] font-semibold text-foreground"
-        >
-          {initials}
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="block truncate text-xs font-medium text-foreground">
-            {userLabel}
-          </span>
-          <span className="block truncate text-[10px] text-muted-foreground">
-            {userEmail}
-          </span>
-        </span>
-        <button
-          type="button"
-          onClick={signOut}
-          aria-label="Déconnexion"
-          title="Déconnexion"
-          className="flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition hover:bg-muted hover:text-foreground"
-        >
-          <LogOut className="size-4" />
-        </button>
-      </div>
-    </>
-  );
-  const page =
-    navigation.find((item) => item.href === pathname)?.label ?? "Espace";
   return (
-    <div className="min-h-screen bg-background">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 border-r border-sidebar-border bg-sidebar px-3 py-5 md:block">
-        {sidebar("dashboard-project-selector")}
-      </aside>
-      <div className="min-h-screen md:pl-60">
-        <header className="workspace-header">
-          <button
-            onClick={() => setMobile(true)}
-            className="rounded border p-2 md:hidden"
-            aria-label="Ouvrir la navigation"
-          >
-            <Menu size={17} />
-          </button>
-          <nav
-            aria-label="Fil d’Ariane"
-            className="flex min-w-0 items-center gap-1.5 text-xs"
-          >
-            <Link
-              className="truncate text-muted-foreground"
-              href={
-                projectId ? "/dashboard?projectId=" + projectId : "/dashboard"
-              }
+    <div className="min-h-dvh bg-background">
+      <nav
+        data-slot="dashboard-navigation"
+        aria-label="Navigation principale"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-card pb-[env(safe-area-inset-bottom,0px)] md:static md:mx-auto md:max-w-2xl md:border-t-0 md:border-b md:bg-background md:pb-0"
+      >
+        <ul className="grid grid-cols-3 gap-1 px-2 py-2 md:px-4">
+          {navigation.map(({ href, label, Icon }) => {
+            const current = pathname === href;
+            const active = current || (href === "/dashboard"
+              ? pathname === "/dashboard/reviews"
+              : pathname.startsWith(`${href}/`));
+            return (
+              <li key={href}>
+                <Link
+                  href={projectId ? { pathname: href, query: { projectId } } : href}
+                  aria-current={current ? "page" : active ? "location" : undefined}
+                  className={`flex min-h-13 flex-col items-center justify-center gap-1 rounded-xl px-2 py-1 text-sm font-semibold focus-visible:outline-2 focus-visible:-outline-offset-2 md:min-h-11 md:flex-row md:gap-2 ${active
+                    ? "bg-sidebar-primary text-sidebar-primary-foreground ring-1 ring-brand/20 ring-inset focus-visible:outline-sidebar-primary-foreground"
+                    : "text-foreground hover:bg-muted focus-visible:outline-ring"
+                  }`}
+                >
+                  <Icon aria-hidden="true" className="size-5 shrink-0" />
+                  {label}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+
+      <div className="mx-auto max-w-2xl">
+        <header className="px-4 pt-3">
+          <Popover.Root open={workspaceOpen} onOpenChange={setWorkspaceOpen}>
+            <Popover.Trigger
+              className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-lg px-2 text-sm font-semibold text-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
             >
-              {selectedProject?.name || "Mon espace"}
-            </Link>
-            <ChevronRight size={13} className="shrink-0" />
-            <span className="shrink-0" aria-current="page">
-              {page}
-            </span>
-          </nav>
-          <div className="ml-auto flex items-center gap-2">
-            <CommandPalette projects={projectOptions} projectId={projectId} />
-            <ThemeToggle />
-          </div>
+              <Building2 aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+              <span className="truncate">{selectedProject?.name ?? "Mon espace"}</span>
+              <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+            </Popover.Trigger>
+            <Popover.Portal>
+              <Popover.Positioner align="start" sideOffset={4} className="z-40">
+                <Popover.Popup
+                  aria-label="Établissement et compte"
+                  className="w-72 max-w-[calc(100vw-2rem)] space-y-3 rounded-xl border border-border bg-popover p-3 text-sm text-popover-foreground shadow-lg"
+                >
+                  <div className="space-y-1">
+                    <label className="font-medium" htmlFor="dashboard-project-selector">
+                      Établissement
+                    </label>
+                    <select
+                      id="dashboard-project-selector"
+                      value={projectId ?? ""}
+                      onChange={(event) => {
+                        setWorkspaceOpen(false);
+                        router.push(pathname + "?" + new URLSearchParams({
+                          projectId: event.target.value,
+                        }));
+                      }}
+                      className="min-h-11 w-full rounded-lg border border-border bg-card px-2 focus-visible:outline-2 focus-visible:outline-ring"
+                    >
+                      {!projectId && (
+                        <option value="" disabled>
+                          {projects.length === 0 ? "Aucun projet" : "Choisir un établissement"}
+                        </option>
+                      )}
+                      {projects.map((project) => (
+                        <option key={project.id} value={project.id}>
+                          {project.name}
+                        </option>
+                      ))}
+                      {projectId && !selectedProject && (
+                        <option value={projectId} disabled>Projet indisponible</option>
+                      )}
+                    </select>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setProjectError(null);
+                      setWorkspaceOpen(false);
+                      setShowNewProject(true);
+                    }}
+                    className="flex min-h-11 w-full items-center gap-2 rounded-lg px-2 font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
+                  >
+                    <Plus aria-hidden="true" className="size-4" />
+                    Nouveau projet
+                  </button>
+                  {isAdmin && (
+                    <Link
+                      href="/admin"
+                      className="flex min-h-11 items-center gap-2 rounded-lg px-2 font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
+                    >
+                      <Shield aria-hidden="true" className="size-4" />
+                      Administration
+                    </Link>
+                  )}
+                  <div className="space-y-2 border-t border-border pt-3">
+                    <div className="flex items-center gap-2">
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate font-medium">{userLabel}</p>
+                        {userEmail && userEmail !== userLabel && (
+                          <p className="truncate text-xs text-muted-foreground">{userEmail}</p>
+                        )}
+                      </div>
+                      <ThemeToggle />
+                    </div>
+                    <button
+                      type="button"
+                      onClick={signOut}
+                      className="flex min-h-11 w-full items-center gap-2 rounded-lg px-2 font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
+                    >
+                      <LogOut aria-hidden="true" className="size-4" />
+                      Déconnexion
+                    </button>
+                  </div>
+                </Popover.Popup>
+              </Popover.Positioner>
+            </Popover.Portal>
+          </Popover.Root>
         </header>
         {projectId && !selectedProject ? (
           <main className="app-page">
@@ -366,12 +270,6 @@ function WorkspaceShell({
           children
         )}
       </div>
-      <Sheet open={mobile} onOpenChange={setMobile}>
-        <SheetContent side="left" className="bg-sidebar p-4">
-          <SheetTitle className="sr-only">Navigation du projet</SheetTitle>
-          {mobile && sidebar("mobile-project-selector")}
-        </SheetContent>
-      </Sheet>
       <Dialog open={showNewProject} onOpenChange={setShowNewProject}>
         <DialogContent>
           <DialogTitle>Nouveau projet</DialogTitle>

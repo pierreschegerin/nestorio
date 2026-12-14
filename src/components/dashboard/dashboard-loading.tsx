@@ -17,10 +17,12 @@ export function DashboardLoading({ variant }: { variant: "home" | "reviews" | "a
   }
 
   return (
-    <div className="space-y-8" aria-label="Chargement du dashboard" role="status">
-      <div className="grid gap-4 md:grid-cols-3">{Array.from({ length: 3 }, (_, index) => <Skeleton key={index} className="h-40 rounded-xl" />)}</div>
-      <div className="grid gap-5 lg:grid-cols-2">{Array.from({ length: 2 }, (_, index) => <Skeleton key={index} className="h-64 rounded-xl" />)}</div>
-      <Skeleton className="h-64 rounded-xl" />
+    <div className="space-y-4" aria-label="Chargement des avis" role="status">
+      <div className="grid grid-cols-3 gap-2">
+        {Array.from({ length: 3 }, (_, index) => <Skeleton key={index} className="h-20 rounded-xl" />)}
+      </div>
+      <Skeleton className="h-12 rounded-lg" />
+      <Skeleton className="h-72 rounded-xl" />
     </div>
   );
 }

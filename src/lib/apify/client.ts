@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { MAX_REVIEWS_PER_COLLECTION, MIN_REVIEWS_PER_COLLECTION } from "@/lib/sources/review-limit";
 import { mockApifyReviews } from "./mock-reviews";
 import { apifyReviewJob, normalizeApifyReviews } from "./reviews";
-import type { ApifyReviewPlatform } from "@/types/source-ingestion";
+import type { ApifyReviewPlatform, ApifyReviewSource } from "@/types/source-ingestion";
 
 const endpoint = "https://api.apify.com/v2";
 const runningStatuses = new Set(["READY", "RUNNING", "TIMING-OUT", "ABORTING"]);
@@ -75,20 +75,22 @@ async function readMock(platform: ApifyReviewPlatform, now: string) {
 }
 
 export async function collectApifyReviews(
-  source: { platform: ApifyReviewPlatform; url: string; country?: string },
+  source: ApifyReviewSource,
   lastScrapedAt: string | null,
   startedAt: string,
   signal: AbortSignal,
   requestedLimit = MAX_REVIEWS_PER_COLLECTION,
 ) {
-  const maxReviews = Math.min(configuredLimit(), requestedLimit);
+  // The public audit always takes the latest 100. Workspace sync keeps its configured cap.
+  const maxReviews = source.placeId ? MAX_REVIEWS_PER_COLLECTION : Math.min(configuredLimit(), requestedLimit);
   const { actor, input } = apifyReviewJob(source, lastScrapedAt, maxReviews);
-  const items = isMockScraperEnabled()
+  const mock = isMockScraperEnabled();
+  const items = mock
     ? await readMock(source.platform, startedAt)
     : await readDataset(actor, input, maxReviews, AbortSignal.any([signal, AbortSignal.timeout(145000)]));
   if (!Array.isArray(items)) throw new Error(`Dataset Apify invalide pour ${actor}.`);
 
-  const { reviews, invalid } = normalizeApifyReviews(items, source.platform, maxReviews);
+  const { reviews, invalid } = normalizeApifyReviews(items, source.platform, maxReviews, mock ? undefined : source.placeId);
   if (invalid) {
     console.error("[source-ingestion] Avis Apify invalides", { actor, invalid, valid: reviews.length });
     if (!reviews.length) throw new Error(`Le dataset de ${actor} ne contient aucun avis exploitable.`);

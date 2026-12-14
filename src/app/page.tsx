@@ -1,272 +1,224 @@
-import Link from "next/link";
-import { Footer } from "@/components/layout/Footer";
+import type { Metadata } from "next";
 import {
-  ArrowDownRight,
-  ArrowRight,
-  AudioLines,
-  BellRing,
-  Check,
+  CalendarCheck,
   ChevronDown,
-  CirclePlay,
-  GitMerge,
-  Layers3,
-  MessageSquareText,
-  Radar,
-  Sparkles,
-  TrendingUp,
+  MapPin,
+  MessageCircle,
+  QrCode,
+  ShieldCheck,
 } from "lucide-react";
-import { MobileNavigation } from "@/components/landing/mobile-navigation";
-import { Brand } from "@/components/brand";
-import { ReviewSourcesCarousel } from "@/components/landing/review-sources-carousel";
-import { PlatformLogo } from "@/components/platform-logo";
-import { ThemeToggle } from "@/components/theme-toggle";
-import { IndustryPreview } from "@/components/landing/industry-preview";
-import { ReplySandbox } from "@/components/landing/reply-sandbox";
-import { Pricing } from "@/components/landing/pricing";
-import { SmoothScroll } from "@/components/landing/smooth-scroll";
+import Image from "next/image";
+import Link from "next/link";
+
+import counterPhoto from "@/assets/landing/commerce-comptoir.webp";
+import restaurantPhoto from "@/assets/landing/restaurant-service.webp";
+import waitressPhoto from "@/assets/landing/serveuse-restaurant.webp";
 import { EstablishmentSearch } from "@/components/landing/establishment-search";
+import { Pricing } from "@/components/landing/pricing";
+import { ReplySandbox } from "@/components/landing/reply-sandbox";
+import { SiteHeader } from "@/components/landing/site-header";
+import { SmoothScroll } from "@/components/landing/smooth-scroll";
+import { Badge } from "@/components/ui/badge";
+import { footerConfig } from "@/config/footer";
+import { auditSectionId } from "@/config/site";
 import "./landing.css";
 
-const links = [
-  ["Fonctionnalités", "#fonctionnalites"],
-  ["Démo live", "#demo"],
-  ["Tarifs", "#tarifs"],
-  ["FAQ", "#faq"],
-];
-const questions = [
-  [
-    "Faut-il être administrateur de ma fiche Google ?",
-    "Vous pouvez retrouver un établissement et analyser ses avis publics à partir de son nom ou de son adresse. La publication d’une réponse se fait ensuite depuis votre propre compte sur la plateforme.",
-  ],
-  [
-    "Comment les données des clients sont-elles utilisées ?",
-    "Les avis importés et leurs analyses sont associés à votre espace. Les textes à analyser sont transmis au fournisseur IA. Vous pouvez supprimer les avis du projet depuis le fil d’avis. Votre organisation reste responsable de ses obligations RGPD et de ses durées de conservation.",
-  ],
-  [
-    "À quelle fréquence les avis sont-ils synchronisés ?",
-    "Une collecte est lancée à la connexion d’une source. Vous pouvez ensuite la relancer depuis Sources et y consulter la date du dernier passage.",
-  ],
-  [
-    "Puis-je gérer plusieurs établissements ?",
-    "Oui. Chaque établissement peut disposer de son projet, de ses sources et de ses consignes de réponse. Vous pouvez changer de projet depuis la navigation ou la palette de commandes.",
-  ],
-];
-const comparison = [
+export const metadata: Metadata = {
+  title: "Nestorio — Audit gratuit et réponses aux avis Google",
+  description:
+    "Analysez gratuitement votre fiche Google, comparez-la aux établissements voisins et gagnez du temps sur vos réponses avec Nestorio.",
+};
+
+const steps = [
   {
-    title: "Avant",
-    Icon: Layers3,
-    items: [
-      "Ouvrir chaque plateforme une à une",
-      "Retrouver les plaintes au fil de l’eau",
-      "Rédiger chaque réponse en partant de zéro",
-    ],
+    title: "Connectez votre fiche en 2 min",
+    description: "Recherchez votre établissement, sélectionnez sa fiche Google et importez vos avis dans votre espace.",
+    Icon: MapPin,
   },
   {
-    title: "Avec SReview",
-    Icon: TrendingUp,
-    items: [
-      "Parcourir un fil commun par établissement",
-      "Trier les irritants par fréquence et sévérité",
-      "Personnaliser un brouillon déjà contextualisé",
-    ],
+    title: "Recevez chaque avis et sa réponse sur WhatsApp",
+    description: "Le mode WhatsApp prévu réunira chaque nouvel avis et une réponse préparée au ton de votre établissement.",
+    Icon: MessageCircle,
+  },
+  {
+    title: "Validez en 1 tap et collectez plus d’avis via QR Code",
+    description: "La validation en 1 tap est prévue dans WhatsApp. Le QR Code à imprimer est déjà disponible pour inviter vos clients à partager leur expérience.",
+    Icon: QrCode,
   },
 ];
-function NavigationLinks() {
-  return links.map(([label, href]) => (
-    <a key={href} href={href}>
-      {label}
-    </a>
-  ));
+
+const benefits = [
+  {
+    title: "Une collecte conforme aux règles Google",
+    description: "Le même lien d’avis pour tous vos clients, quelle que soit leur expérience, sans avantage en échange.",
+    Icon: ShieldCheck,
+  },
+  {
+    title: "Vos avis dans WhatsApp",
+    description: "À terme, l’essentiel tiendra dans une conversation. Votre équipe pourra relire les brouillons depuis son téléphone.",
+    Icon: MessageCircle,
+  },
+  {
+    title: "Kit QR Code comptoir inclus",
+    description: "Téléchargez un support à imprimer et posez-le au comptoir ou sur les tables.",
+    Icon: QrCode,
+  },
+  {
+    title: "Sans engagement de durée",
+    description: "L’offre prévue est mensuelle. Vous pourrez choisir de poursuivre d’un mois à l’autre.",
+    Icon: CalendarCheck,
+  },
+];
+
+function HowItWorks() {
+  return (
+    <section id="fonctionnalites" className="landing-section scroll-mt-24" aria-labelledby="how-it-works-title">
+      <div className="section-intro">
+        <h2 id="how-it-works-title">Comment ça marche en 3 étapes</h2>
+      </div>
+      <ol className="grid gap-5 md:grid-cols-3 md:gap-8">
+        {steps.map(({ title, description, Icon }, index) => (
+          <li key={title} className="grid content-start gap-2 border-t border-border pt-4 md:pt-5">
+            <div className="mb-1 flex items-center gap-2.5">
+              <span className="grid size-9 place-items-center rounded-lg bg-primary text-sm font-semibold tabular-nums text-primary-foreground" aria-hidden="true">0{index + 1}</span>
+              <Icon className="size-5 text-brand" aria-hidden="true" />
+            </div>
+            <h3 className="font-semibold leading-snug">{title}</h3>
+            <p className="max-w-[43ch] text-sm leading-relaxed text-muted-foreground">{description}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
 }
+
+function WhyNestorio() {
+  return (
+    <section className="landing-section" aria-labelledby="why-nestorio-title">
+      <div className="landing-benefits">
+        <h2 id="why-nestorio-title">Pourquoi Nestorio</h2>
+        <Image
+          src={counterPhoto}
+          alt="Un commerçant sourit à une cliente qui présente son téléphone au comptoir."
+          className="landing-benefits-photo"
+          sizes="(max-width: 600px) calc(100vw - 64px), (max-width: 860px) calc(100vw - 100px), (max-width: 1340px) 40vw, 490px"
+          placeholder="blur"
+        />
+        <ul className="landing-benefits-list">
+          {benefits.map(({ title, description, Icon }) => (
+            <li key={title} className="grid content-start gap-1.5 border-t border-border pt-3.5">
+              <span className="mb-0.5 grid size-8 place-items-center rounded-lg bg-primary text-primary-foreground">
+                <Icon className="size-[17px]" aria-hidden="true" />
+              </span>
+              <h3 className="font-semibold leading-snug">{title}</h3>
+              <p className="max-w-[42ch] text-sm leading-relaxed text-muted-foreground">{description}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+const questions = [
+  {
+    question: "Comment fonctionne la réponse en 1 tap ?",
+    answer: "Le parcours prévu vous permettra de relire la suggestion dans WhatsApp, puis de la valider d’un appui. Aujourd’hui, vous pouvez personnaliser et copier le brouillon dans Nestorio, puis publier la réponse depuis votre fiche Google.",
+  },
+  {
+    question: "La collecte d’avis respecte-t-elle les règles de Google ?",
+    answer: <>Oui. Le QR Code donne à tous vos clients le même accès au formulaire Google, sans tri selon leur satisfaction ni récompense. <Link href="/blog/review-gating-filtrage-avis-google" className="text-brand underline underline-offset-4">Comprendre les règles sur le filtrage d’avis.</Link></>,
+  },
+  {
+    question: "Comment fonctionne le QR Code ?",
+    answer: "Imprimez votre affiche Nestorio et placez-la sur une table ou au comptoir. En scannant le code, vos clients ouvrent le formulaire Google de votre établissement et peuvent y laisser la note et le commentaire de leur choix.",
+  },
+  {
+    question: "Comment pourrai-je résilier ?",
+    answer: <>L’abonnement prévu est mensuel et sans engagement de durée. Pour toute question sur l’offre ou sa résiliation, écrivez à <a href={`mailto:${footerConfig.email}`} className="text-brand underline underline-offset-4">{footerConfig.email}</a>.</>,
+  },
+  {
+    question: "Quel compte WhatsApp pourrai-je utiliser ?",
+    answer: "Le mode alertes est prévu pour un numéro actif sur WhatsApp Messenger ou WhatsApp Business. Vous pouvez déjà choisir votre numéro et prévisualiser les messages dans les réglages Nestorio.",
+  },
+];
+
+function FrequentlyAskedQuestions() {
+  return (
+    <section id="faq" className="landing-section faq scroll-mt-24" aria-labelledby="faq-title">
+      <div className="section-intro">
+        <h2 id="faq-title">Questions fréquentes</h2>
+      </div>
+      <div className="faq-questions border-t border-border">
+        {questions.map(({ question, answer }) => (
+          <details key={question} name="faq">
+            <summary className="cursor-pointer rounded-sm focus-visible:outline-2 focus-visible:outline-ring">
+              {question}
+              <ChevronDown size={17} aria-hidden="true" />
+            </summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </div>
+      <Image
+        src={waitressPhoto}
+        alt="Une serveuse tient un carnet de commandes dans un restaurant."
+        className="faq-photo"
+        sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 800px) 544px, (max-width: 1340px) 41vw, 550px"
+        placeholder="blur"
+      />
+    </section>
+  );
+}
+
 export default function Home() {
   return (
     <>
       <SmoothScroll />
-      <div className="landing">
-      <header className="landing-masthead">
-        <div className="landing-nav">
-        <Link href="/" aria-label="SReview, accueil">
-          <Brand />
-        </Link>
-        <nav aria-label="Navigation principale">
-          <NavigationLinks />
-        </nav>
-        <div className="nav-actions">
-          <ThemeToggle />
-          <Link href="/login">Connexion</Link>
-          <Link href="/signup" className="rp-primary">
-            Créer un espace <ArrowRight size={14} />
-          </Link>
-          <MobileNavigation links={links} />
-        </div>
-        </div>
-      </header>
-      <main>
-        <div className="hero-band">
-          <section className="search-hero" aria-labelledby="establishment-search-title">
-            <div className="search-hero-inner">
-              <h1 id="establishment-search-title">
-                Analysez la réputation de votre établissement.
+      <div className="landing flex-1">
+        <SiteHeader />
+        <main className="pb-14 sm:pb-20">
+          <section className="search-hero" aria-labelledby={auditSectionId}>
+            <EstablishmentSearch
+              examplePlaceId="ChIJdQn7zN5x5kcRhKnVo8EDJS0"
+              photo={
+                <div className="search-hero-photo">
+                  <Image
+                    src={restaurantPhoto}
+                    alt="Un serveur prend la commande de clients attablés dans un restaurant."
+                    sizes="(max-width: 600px) calc(100vw - 12px), (max-width: 650px) calc(100vw - 30px), (max-width: 860px) 640px, (max-width: 1340px) 63vw, 860px"
+                    placeholder="blur"
+                    fetchPriority="high"
+                    loading="eager"
+                  />
+                </div>
+              }
+            >
+              <Badge variant="outline" className="h-auto whitespace-normal border-border bg-card px-3 py-1 text-card-foreground">
+                <MapPin aria-hidden="true" /> Pour les restaurants, cafés et commerces locaux
+              </Badge>
+              <h1 id={auditSectionId} className="scroll-mt-24">
+                Vos avis Google, sans y passer la soirée.
               </h1>
-              <EstablishmentSearch />
-              <p>Gratuit · Sans inscription</p>
-            </div>
+              <p>
+                Auditez gratuitement votre fiche Google et gagnez du temps avec des réponses prêtes à relire.
+                Les alertes WhatsApp sont prévues pour suivre vos avis entre deux services.
+              </p>
+            </EstablishmentSearch>
           </section>
-          <section>
-            <div className="hero-inner">
-              <div className="hero-copy">
-                <span className="hero-label">
-                  <AudioLines size={17} /> Intelligence des avis clients
-                </span>
-                <h2>
-                  Repérez ce qui
-                  <br />
-                  vous coûte
-                  <br />
-                  <span>des étoiles.</span>
-                </h2>
-                <p>
-                  Réunissez vos avis, identifiez ce qui fait baisser votre note et
-                  répondez en quelques clics avec l’IA.
-                </p>
-                <div className="hero-actions">
-                  <Link href="/signup" className="rp-primary">
-                    Créer mon espace <ArrowRight size={17} />
-                  </Link>
-                  <a href="#demo" className="rp-secondary">
-                    <CirclePlay size={17} /> Tester la démo
-                  </a>
-                </div>
-              </div>
-              <IndustryPreview />
+          <section id="demo" className="landing-section reply-simulator scroll-mt-24" aria-labelledby="reply-simulator-title">
+            <div className="section-intro sm:flex sm:items-end sm:justify-between sm:gap-6">
+              <h2 id="reply-simulator-title">Simulateur de réponse IA</h2>
+              <p className="max-w-[34ch]">Choisissez un ton pour voir la réponse suggérée dans WhatsApp.</p>
             </div>
+            <ReplySandbox />
           </section>
-        </div>
-        <ReviewSourcesCarousel />
-        <section id="fonctionnalites" className="landing-section">
-          <div className="section-intro">
-            <span className="section-label">
-              <Radar size={16} /> Fonctionnalités
-            </span>
-            <h2>De l’avis dispersé à la décision.</h2>
-            <p>Un même espace pour écouter, comprendre et agir.</p>
-          </div>
-          <div className="feature-grid">
-            <article className="feature-wide">
-              <GitMerge />
-              <h3>Un seul fil pour vos sources</h3>
-              <p>
-                Rassemblez les avis Google et Trustpilot de chaque
-                établissement. Le connecteur App Store est prévu.
-              </p>
-              <div className="mini-feed" aria-hidden>
-                {[
-                  "Google Business · Service en salle",
-                  "Trustpilot · Commande en ligne",
-                ].map((item, i) => (
-                  <span key={item}>
-                    <PlatformLogo
-                      platform={i ? "trustpilot" : "google"}
-                      className="size-4"
-                    />
-                    {item}
-                    <b>{i ? 4 : 5} ★</b>
-                  </span>
-                ))}
-              </div>
-            </article>
-            <article>
-              <Sparkles />
-              <h3>Les thèmes selon Gemini</h3>
-              <p>
-                Retrouvez les frustrations et les opportunités derrière les mots
-                de vos clients.
-              </p>
-              <div className="mini-bars" aria-hidden>
-                {[40, 60, 48, 75, 64, 90, 81, 98].map((n, i) => (
-                  <i key={i} style={{ height: n + "%" }} />
-                ))}
-              </div>
-            </article>
-            <article>
-              <BellRing />
-              <h3>Les alertes critiques</h3>
-              <p>
-                Dès l’analyse d’un avis, repérez les retours urgents et leur
-                niveau de sévérité.
-              </p>
-            </article>
-            <article className="feature-wide">
-              <MessageSquareText />
-              <h3>La bonne réponse en un clic</h3>
-              <p>
-                Générez un brouillon au ton de votre établissement, ajustez-le
-                puis copiez-le pour le publier.
-              </p>
-              <a href="#demo">
-                Essayer le studio <ArrowDownRight size={15} />
-              </a>
-            </article>
-          </div>
-        </section>
-        <ReplySandbox />
-        <section className="landing-section">
-          <div className="section-intro">
-            <h2>Ce qui change au quotidien.</h2>
-          </div>
-          <div className="comparison">
-            {comparison.map(({ title, Icon, items }, i) => {
-              return (
-                <article key={title}>
-                  <h3>
-                    <Icon size={20} />
-                    {title}
-                  </h3>
-                  <ul>
-                    {items.map((line) => (
-                      <li key={line}>
-                        {i ? <Check size={16} /> : <span aria-hidden>−</span>}
-                        {line}
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              );
-            })}
-          </div>
-        </section>
-        <Pricing />
-        <section id="faq" className="landing-section faq">
-          <div className="section-intro">
-            <h2>Questions fréquentes.</h2>
-          </div>
-          <div>
-            {questions.map(([question, answer]) => (
-              <details key={question} name="faq">
-                <summary>
-                  {question}
-                  <ChevronDown size={17} />
-                </summary>
-                <div>
-                  <p>{answer}</p>
-                </div>
-              </details>
-            ))}
-          </div>
-        </section>
-        <section className="last-call">
-          <div>
-            <h2>Que disent vos clients aujourd’hui ?</h2>
-            <p>Connectez votre première source pour le découvrir.</p>
-          </div>
-          <Link href="/signup" className="rp-primary">
-            Créer mon espace <ArrowRight size={16} />
-          </Link>
-        </section>
-      </main>
-
+          <HowItWorks />
+          <WhyNestorio />
+          <Pricing />
+          <FrequentlyAskedQuestions />
+        </main>
       </div>
-      <Footer />
     </>
   );
 }

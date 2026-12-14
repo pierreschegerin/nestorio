@@ -1,91 +1,47 @@
-"use client";
-import { useState } from "react";
 import Link from "next/link";
-import { Check } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 
-const plans = [
-  {
-    name: "Starter",
-    price: 25,
-    description: "Pour suivre votre premier établissement.",
-    features: [
-      "Suivi d’un établissement",
-      "Collecte des avis",
-      "Tableau de bord de satisfaction",
-    ],
-  },
-  {
-    name: "Pro",
-    price: 65,
-    description: "Pour organiser le travail de votre équipe.",
-    features: [
-      "Fonctionnalités Starter",
-      "Analyse des thèmes et des alertes",
-      "Studio de réponse IA",
-    ],
-  },
-  {
-    name: "Multi-Établissements",
-    price: 145,
-    description: "Pour piloter plusieurs adresses.",
-    features: [
-      "Fonctionnalités Pro",
-      "Espaces par établissement",
-      "Navigation multi-projets",
-    ],
-  },
+import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
+
+const inclusions = [
+  "Suivi des avis Google d’un établissement",
+  "Avis illimités dans l’offre prévue",
+  "Réponses suggérées par l’IA, au ton de votre choix",
+  "Kit QR Code à imprimer",
+  "Alertes et validation sur WhatsApp dès leur disponibilité",
 ];
+
 export function Pricing() {
-  const [annual, setAnnual] = useState(false);
   return (
-    <section id="tarifs" className="landing-section">
-      <div className="pricing-head">
-        <div className="section-intro">
-          <h2>Un plan pour chaque équipe.</h2>
-          <p>Tarifs indicatifs, hors taxes.</p>
-        </div>
-        <div className="choice-row">
-          <button aria-pressed={!annual} onClick={() => setAnnual(false)}>
-            Mensuel
-          </button>
-          <button aria-pressed={annual} onClick={() => setAnnual(true)}>
-            Annuel · −20 %
-          </button>
-        </div>
+    <section id="tarifs" className="landing-section scroll-mt-24" aria-labelledby="pricing-title">
+      <div className="section-intro text-center">
+        <h2 id="pricing-title">Un tarif simple et transparent</h2>
+        <p>Une formule mensuelle, sans engagement de durée.</p>
       </div>
-      <div className="prices">
-        {plans.map((plan, i) => (
-          <article key={plan.name} className={i === 1 ? "popular" : ""}>
-            <h3>
-              {plan.name}
-              {i === 1 && <small>Populaire</small>}
-            </h3>
-            <p>{plan.description}</p>
-            <strong key={String(annual)}>
-              {annual ? plan.price * 0.8 : plan.price} € <small>/ mois</small>
-            </strong>
-            <p>
-              {annual
-                ? `${plan.price * 0.8 * 12} € facturés par an`
-                : "Facturation mensuelle"}
-            </p>
-            <ul>
-              {plan.features.map((feature) => (
-                <li key={feature}>
-                  <Check size={15} />
-                  {feature}
-                </li>
-              ))}
-            </ul>
-            <Link
-              href="/signup"
-              className={i === 1 ? "rp-primary" : "rp-secondary"}
-            >
-              Créer un espace
-            </Link>
-          </article>
-        ))}
-      </div>
+      <Card className="mx-auto max-w-lg border border-border sm:py-7">
+        <CardHeader className="gap-1 sm:px-7">
+          <h3 className="font-semibold">Offre Nestorio</h3>
+          <p className="mt-1 text-5xl font-semibold tracking-tight text-brand">
+            24 € <span className="text-sm font-medium tracking-normal text-muted-foreground">/ mois</span>
+          </p>
+          <p className="text-sm text-muted-foreground">Tarif indicatif · Sans engagement</p>
+        </CardHeader>
+        <CardContent className="sm:px-7">
+          <ul className="grid gap-2.5 border-t border-border pt-4 text-sm">
+            {inclusions.map((inclusion) => (
+              <li key={inclusion} className="flex items-start gap-2.5">
+                <Check className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden="true" />
+                {inclusion}
+              </li>
+            ))}
+          </ul>
+        </CardContent>
+        <CardFooter className="sm:px-7">
+          <Link href="/signup" className="rp-primary w-full">
+            Essai gratuit <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </CardFooter>
+      </Card>
     </section>
   );
 }

@@ -151,7 +151,7 @@ export function DashboardFilters({
         {count > 0 && (
           <button
             onClick={() => void set(null)}
-            className="flex items-center gap-1 text-xs text-primary"
+            className="flex items-center gap-1 text-xs text-brand"
           >
             <RotateCcw size={12} />
             Réinitialiser les filtres

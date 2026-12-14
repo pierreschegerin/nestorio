@@ -4,28 +4,23 @@ import { cn } from "@/lib/utils";
 import { Brand } from "@/components/brand";
 import { CookiePreferences } from "@/components/layout/cookie-preferences";
 import { footerConfig } from "@/config/footer";
-import { reviewPlatforms } from "@/lib/sources/review-platforms";
-import type { FooterProps } from "@/types/footer";
 
 const linkClass =
   "inline-flex min-h-11 items-center rounded-sm py-2 text-sm leading-5 text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
 
-export function Footer({ className }: FooterProps) {
+export function Footer() {
   return (
     <footer
       data-slot="footer"
-      aria-label="Pied de page SReview"
-      className={cn(
-        "border-t border-border bg-background text-foreground",
-        className,
-      )}
+      aria-label="Pied de page Nestorio"
+      className="border-t border-border bg-background text-foreground"
     >
       <div className="mx-auto w-full max-w-[1338px] px-4 sm:px-6 lg:px-11">
         <div className="grid grid-cols-1 gap-8 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:gap-10">
           <div className="flex min-w-0 flex-col items-start gap-4">
             <Link
               href="/"
-              aria-label="SReview, accueil"
+              aria-label="Nestorio, accueil"
               className="inline-flex min-h-11 items-center rounded-sm"
             >
               <Brand />
@@ -86,19 +81,6 @@ export function Footer({ className }: FooterProps) {
                     <Link href={link.href} className={linkClass}>
                       {link.label}
                     </Link>
-                    {link.href === "/#sources" && (
-                      <ul
-                        className="mb-2 flex flex-col gap-2 text-xs leading-5 text-muted-foreground"
-                        aria-label="Plateformes d’avis"
-                      >
-                        {reviewPlatforms.slice(0, 4).map((platform) => (
-                          <li key={platform.platform}>
-                            {platform.name}
-                            {!platform.enabled && " · à venir"}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
                   </li>
                 ))}
                 {section.title === "Légal & conformité" && (

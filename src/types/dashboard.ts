@@ -109,3 +109,27 @@ export interface ProjectDashboardData {
   featureRequests: string[];
   reviews: EnrichedReview[];
 }
+
+export interface InboxReview {
+  id: string;
+  firstName: string;
+  rating: number;
+  content: string;
+  date: string | null;
+  relativeDate: string;
+  status: ReviewStatus;
+  ownerReply: string | null;
+  suggestedReply: string | null;
+  frustration?: string | null;
+  featureRequested?: string | null;
+  source: { url: string | null; label: string; isGoogle: boolean } | null;
+}
+
+export interface ReviewSuggestionInput {
+  projectId?: string;
+  rating: number;
+  content: string;
+  tone?: (typeof import("@/lib/constants/demo").tones)[number];
+  frustration?: string | null;
+  featureRequested?: string | null;
+}

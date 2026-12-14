@@ -19,16 +19,16 @@ export function MobileNavigation({ links }: { links: string[][] }) {
           <Popover.Popup className="rounded-lg border bg-popover p-2 shadow-lg">
             <nav aria-label="Navigation mobile" className="grid min-w-44 gap-1">
               {links.map(([label, href]) => (
-                <a
+                <Link
                   key={href}
                   href={href}
                   className="rounded p-2 text-sm hover:bg-muted"
                   onClick={() => setOpen(false)}
                 >
                   {label}
-                </a>
+                </Link>
               ))}
-              <Link href="/login" className="border-t p-2 text-sm">
+              <Link href="/login" className="border-t p-2 text-sm" onClick={() => setOpen(false)}>
                 Connexion
               </Link>
             </nav>

@@ -4,6 +4,7 @@ import { Check, Clipboard, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { EnrichedReview } from "@/types/dashboard";
 import { tones } from "@/lib/constants/demo";
+import { requestReviewSuggestion } from "@/lib/review-actions";
 
 export function ReplyStudio({
   review,
@@ -27,23 +28,15 @@ export function ReplyStudio({
     setCopied(false);
     setBusy(true);
     try {
-      const res = await fetch("/api/reviews/suggest-reply", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        signal: request.signal,
-        body: JSON.stringify({
-          projectId,
-          tone,
-          rating: review.rating,
-          content: review.content || review.title || "Avis sans texte",
-          frustration: review.analysis?.key_frustration,
-          featureRequested: review.analysis?.feature_requested,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.reply)
-        throw new Error(data.error || "Génération impossible.");
-      setReply(data.reply);
+      const suggestion = await requestReviewSuggestion({
+        projectId,
+        tone,
+        rating: review.rating,
+        content: review.content || review.title || "Avis sans texte",
+        frustration: review.analysis?.key_frustration,
+        featureRequested: review.analysis?.feature_requested,
+      }, request.signal);
+      setReply(suggestion);
     } catch (e) {
       if (!request.signal.aborted)
         setError(e instanceof Error ? e.message : "Erreur de génération.");

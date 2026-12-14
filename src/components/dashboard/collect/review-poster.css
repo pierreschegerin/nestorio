@@ -1,0 +1,33 @@
+.review-collect-poster {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 22rem;
+}
+
+@media print {
+  html:has(.review-collect-poster),
+  body:has(.review-collect-poster),
+  body :has(.review-collect-poster) {
+    display: block !important;
+    min-height: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: white !important;
+  }
+
+  body:has(.review-collect-poster) :not(.review-collect-poster, .review-collect-poster *, :has(.review-collect-poster)) {
+    display: none !important;
+  }
+
+  .review-collect-poster {
+    width: 105mm;
+    max-width: 100%;
+    margin: 10mm auto 0;
+    break-inside: avoid;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

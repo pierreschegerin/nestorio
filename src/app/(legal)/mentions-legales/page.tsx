@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { ContentPage } from "@/components/layout/content-page";
 import { legalIdentity } from "@/config/footer";
 export const metadata: Metadata = {
-  title: "Mentions légales — SReview",
+  title: "Mentions légales — Nestorio",
   description:
-    "Identification de l’éditeur et informations relatives à la publication du site SReview.",
+    "Identification de l’éditeur et informations relatives à la publication du site Nestorio.",
   robots: { index: false, follow: true },
 };
 export default function Page() {
@@ -12,7 +12,7 @@ export default function Page() {
     <ContentPage
       draft
       title="Mentions légales"
-      intro="Identification de l’éditeur et informations relatives à la publication du site SReview."
+      intro="Identification de l’éditeur et informations relatives à la publication du site Nestorio."
       sections={[
         {
           title: "Direction de la publication",
@@ -23,7 +23,7 @@ export default function Page() {
         {
           title: "Propriété intellectuelle",
           paragraphs: [
-            "Les droits sur les contenus, le logiciel et les signes distinctifs de SReview appartiennent à leurs titulaires respectifs. Toute réutilisation doit respecter leurs droits et les exceptions prévues par la loi. Les marques des plateformes citées restent la propriété de leurs titulaires.",
+            "Les droits sur les contenus, le logiciel et les signes distinctifs de Nestorio appartiennent à leurs titulaires respectifs. Toute réutilisation doit respecter leurs droits et les exceptions prévues par la loi. Les marques des plateformes citées restent la propriété de leurs titulaires.",
           ],
         },
         {
