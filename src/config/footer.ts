@@ -4,7 +4,7 @@ import type { FooterSection } from "@/types/footer";
 export const footerConfig = {
   name: "Nestorio",
   baseline:
-    "L’intelligence des avis clients pour repérer ce qui vous coûte des étoiles et améliorer votre note globale.",
+    "Répondez à vos avis Google et collectez-en plus grâce à votre QR Code en salle. La validation en un clic sur WhatsApp est à venir.",
   email: "contact@reviewpulse.fr",
   copyrightYear: 2026,
   status: "À votre écoute",

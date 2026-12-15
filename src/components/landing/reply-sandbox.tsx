@@ -1,111 +1,128 @@
 "use client";
 
-import { Check, Copy, Star } from "lucide-react";
-import { useState } from "react";
+import { Check, Copy, MessageCircle } from "lucide-react";
+import { useRef, useState } from "react";
 
-import { PlatformLogo } from "@/components/platform-logo";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { WhatsAppPreviewFrame } from "@/components/whatsapp-preview-frame";
 import { assistantTones, type AssistantTone } from "@/types/settings";
 
-const review = "Le serveur est cordial par contre les délais de service sont extrêmement long.";
-const reviewSource = "https://restaurant-italien.restaurants-de-france.fr/f/quindici-trattoria-6284042/#avis-google-62350644";
-
-const demoToneLabels = {
-  warm: "Chaleureux",
-  brief: "Court",
-  polished: "Professionnel",
+const toneLabels = {
+  warm: "chaleureux",
+  brief: "court",
+  polished: "professionnel",
 } satisfies Record<AssistantTone, string>;
 
-// Generated with Nestorio and edited for the demo so tone changes are instant.
 const replies = {
-  warm: "Merci pour votre mot sur notre accueil ! Ça nous fait plaisir que vous ayez apprécié l’équipe en salle, et nous sommes désolés de vous avoir fait attendre.",
-  brief: "Merci pour votre retour sur l’accueil. Désolé pour l’attente.",
-  polished: "Bonjour, veuillez accepter nos excuses pour le délai constaté lors de votre repas. Nous vous remercions pour votre compliment concernant l’accueil de notre équipe en salle et espérons avoir le plaisir de vous recevoir à nouveau.",
+  warm: "Merci de nous l’avoir dit franchement. Un pain au chocolat rassis et un accueil froid quand vous l’avez signalé, ce n’est pas ce que nous voulons pour notre maison. Passez nous voir quand vous voulez : j’aimerais en parler avec vous et vous offrir le prochain.",
+  brief: "Merci pour votre retour sincère. Ce n’est pas le niveau d’exigence que nous visons au fournil ni à l’accueil. Passez nous voir lors de votre prochain passage, nous serions ravis de nous rattraper.",
+  polished: "Nous vous remercions d’avoir pris le temps de nous signaler cet incident. La fraîcheur de nos produits et la qualité de l’accueil sont nos priorités. Nous avons fait le point avec l’équipe et espérons regagner votre confiance très vite.",
 } satisfies Record<AssistantTone, string>;
 
-function ExampleReply({ reply }: { reply: string }) {
+const greeting = "Bonjour Julien,";
+const author = "Martin";
+const bakery = "Boulangerie Maison Durand";
+const publishedMessage = "Validé et publié !";
+const copiedMessage = "Copié !";
+
+export function ReplySandbox() {
+  const [tone, setTone] = useState<AssistantTone>("warm");
+  const [published, setPublished] = useState(false);
   const [copyStatus, setCopyStatus] = useState<"copied" | "failed" | null>(null);
+  const copyRequest = useRef(0);
+
+  function selectTone(nextTone: AssistantTone) {
+    if (nextTone === tone) return;
+
+    copyRequest.current += 1;
+    setTone(nextTone);
+    setPublished(false);
+    setCopyStatus(null);
+  }
 
   async function copyReply() {
+    const request = ++copyRequest.current;
+    const message = [greeting, replies[tone], `${author}\n${bakery}`].join("\n\n");
+    let status: "copied" | "failed";
+
     try {
-      await navigator.clipboard.writeText(reply);
-      setCopyStatus("copied");
+      await navigator.clipboard.writeText(message);
+      status = "copied";
     } catch {
-      setCopyStatus("failed");
+      status = "failed";
     }
+
+    if (request === copyRequest.current) setCopyStatus(status);
   }
 
   return (
     <>
-      <WhatsAppPreviewFrame subtitle="Aperçu WhatsApp">
-        <div className="mr-3 space-y-1.5 rounded-xl rounded-tl-sm border border-border border-s-3 border-s-primary bg-card p-3 text-card-foreground sm:p-4">
-          <p className="text-xs font-semibold">Réponse suggérée par Nestorio</p>
-          <p className="select-text text-sm leading-relaxed">{reply}</p>
+      <div className="px-5 pt-5 pb-2 sm:px-6">
+        <p className="mb-2 font-semibold">{greeting}</p>
+        <div aria-live="polite" aria-atomic="true" className="grid text-sm leading-relaxed sm:text-base">
+          {assistantTones.map((option) => (
+            <p
+              key={option}
+              aria-hidden={option !== tone}
+              className={`col-start-1 row-start-1 ${option === tone ? "motion-safe:animate-[reply-simulator-reveal_180ms_ease-out]" : "invisible select-none"}`}
+            >
+              {replies[option]}
+            </p>
+          ))}
         </div>
-      </WhatsAppPreviewFrame>
-      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
-        <Button type="button" variant="outline" className="min-h-11 px-3" onClick={copyReply}>
-          {copyStatus === "copied" ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
-          Copier l’exemple
-        </Button>
-        <p role="status" className={copyStatus === "failed" ? "text-xs text-destructive" : "text-xs text-success"}>
-          {copyStatus === "copied" && "Exemple copié."}
-          {copyStatus === "failed" && "Copie indisponible. Vous pouvez sélectionner le texte."}
+
+        <p className="mt-4 border-t pt-3">
+          <strong className="block text-sm font-semibold">{author}</strong>
+          <span className="block text-xs leading-relaxed text-muted-foreground">{bakery}</span>
+        </p>
+
+        <div role="group" aria-labelledby="reply-tone-label" className="mt-1 flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
+          <span id="reply-tone-label">Ton :</span>
+          {assistantTones.map((option, index) => (
+            <span key={option} className="inline-flex items-center gap-2">
+              {index > 0 && <span aria-hidden="true">·</span>}
+              <button
+                type="button"
+                aria-pressed={option === tone}
+                onClick={() => selectTone(option)}
+                className="min-h-11 rounded-sm underline-offset-4 transition-colors hover:text-foreground aria-pressed:font-semibold aria-pressed:text-foreground aria-pressed:underline aria-pressed:decoration-primary aria-pressed:decoration-2"
+              >
+                {toneLabels[option]}
+              </button>
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <div className="rounded-b-[calc(var(--landing-frame-radius)-1px)] border-t bg-background/70 px-5 py-4 dark:bg-background/35 sm:px-6">
+        <div className="flex flex-wrap gap-2.5">
+          <Button
+            type="button"
+            onClick={() => setPublished(true)}
+            aria-describedby="reply-simulator-note"
+            className="h-auto min-h-11 grow basis-60 border-2 border-ink px-3 py-2 text-center font-bold whitespace-normal"
+          >
+            {published ? <Check aria-hidden="true" /> : <MessageCircle aria-hidden="true" />}
+            {published ? publishedMessage : "Valider en 1 tap sur WhatsApp"}
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            onClick={copyReply}
+            className="h-auto min-h-11 grow basis-37 border-border bg-transparent px-3 py-2 text-center whitespace-normal dark:border-border dark:bg-transparent dark:hover:bg-muted"
+          >
+            {copyStatus === "copied" ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
+            {copyStatus === "copied" ? copiedMessage : "Copier la réponse"}
+          </Button>
+        </div>
+        <p id="reply-simulator-note" className="mt-2.5 text-xs leading-relaxed text-muted-foreground">
+          Vous recevez chaque brouillon sur WhatsApp dès la publication de l’avis. Un tap suffit pour publier ou ajuster le texte.
+        </p>
+        <p role="status" className="sr-only">{published ? publishedMessage : ""}</p>
+        <p role="status" className={copyStatus === "failed" ? "mt-2 text-xs text-muted-foreground" : "sr-only"}>
+          {copyStatus === "copied" && copiedMessage}
+          {copyStatus === "failed" && "Copie indisponible. Vous pouvez sélectionner le texte de la réponse."}
         </p>
       </div>
     </>
-  );
-}
-
-export function ReplySandbox() {
-  return (
-    <Card>
-      <CardContent>
-        <Tabs defaultValue="warm" className="sandbox-grid">
-          <figure className="min-w-0 rounded-xl border border-border bg-background p-3.5 sm:p-4">
-            <figcaption className="mb-3 flex items-center gap-2 text-xs font-medium text-muted-foreground">
-              <PlatformLogo platform="google" className="size-4" />
-              Extrait d’un avis Google
-            </figcaption>
-            <div className="mb-2 flex flex-wrap items-center gap-2">
-              <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-muted text-xs font-semibold text-foreground">JL</span>
-              <div className="mr-auto">
-                <p className="font-semibold">Jérome Laurence</p>
-                <p className="text-xs text-muted-foreground">Restaurant italien · Paris</p>
-              </div>
-              <span role="img" aria-label="3 étoiles sur 5" className="inline-flex gap-0.5">
-                {Array.from({ length: 5 }, (_, index) => (
-                  <Star key={index} aria-hidden="true" className={index < 3 ? "size-4 fill-sun text-rating" : "size-4 text-muted-foreground"} />
-                ))}
-              </span>
-            </div>
-            <blockquote cite={reviewSource} className="text-sm leading-relaxed">« {review} »</blockquote>
-            <a href={reviewSource} className="mt-2 inline-flex min-h-11 items-center text-xs text-muted-foreground underline underline-offset-4">
-              Lire l’avis d’origine
-            </a>
-          </figure>
-          <div className="min-w-0 space-y-3">
-            <div>
-              <p id="demo-tone-label" className="text-sm font-semibold">Ton de la réponse</p>
-              <TabsList variant="line" aria-labelledby="demo-tone-label" activateOnFocus className="grid w-full grid-cols-3 border-b border-border px-0 pt-0 pb-1 group-data-horizontal/tabs:h-auto">
-                {assistantTones.map((tone) => (
-                  <TabsTrigger key={tone} value={tone} className="h-full min-h-11 px-1 text-xs leading-tight whitespace-normal focus-visible:border-transparent focus-visible:ring-0 data-active:font-semibold dark:after:bg-primary">
-                    {demoToneLabels[tone]}
-                  </TabsTrigger>
-                ))}
-              </TabsList>
-            </div>
-            {assistantTones.map((tone) => (
-              <TabsContent key={tone} value={tone} className="min-w-0 rounded-2xl focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2">
-                <ExampleReply reply={replies[tone]} />
-              </TabsContent>
-            ))}
-          </div>
-        </Tabs>
-      </CardContent>
-    </Card>
   );
 }

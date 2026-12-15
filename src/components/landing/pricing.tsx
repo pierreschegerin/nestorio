@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 
-import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 
 const inclusions = [
   "Suivi des avis Google d’un établissement",
@@ -18,30 +18,33 @@ export function Pricing() {
         <h2 id="pricing-title">Un tarif simple et transparent</h2>
         <p>Une formule mensuelle, sans engagement de durée.</p>
       </div>
-      <Card className="mx-auto max-w-lg border border-border sm:py-7">
-        <CardHeader className="gap-1 sm:px-7">
-          <h3 className="font-semibold">Offre Nestorio</h3>
-          <p className="mt-1 text-5xl font-semibold tracking-tight text-brand">
-            24 € <span className="text-sm font-medium tracking-normal text-muted-foreground">/ mois</span>
-          </p>
-          <p className="text-sm text-muted-foreground">Tarif indicatif · Sans engagement</p>
-        </CardHeader>
-        <CardContent className="sm:px-7">
-          <ul className="grid gap-2.5 border-t border-border pt-4 text-sm">
-            {inclusions.map((inclusion) => (
-              <li key={inclusion} className="flex items-start gap-2.5">
-                <Check className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden="true" />
-                {inclusion}
-              </li>
-            ))}
-          </ul>
-        </CardContent>
-        <CardFooter className="sm:px-7">
-          <Link href="/signup" className="rp-primary w-full">
+      <div className="landing-offset mx-auto max-w-lg">
+        <Card className="landing-frame gap-5 bg-white p-5 ring-0 sm:gap-6 sm:p-8 dark:bg-card">
+          <CardHeader className="gap-1 px-0">
+            <p className="launch-badge mb-3 justify-self-start">Offre de lancement · Sans engagement</p>
+            <h3 className="font-semibold">Offre Nestorio</h3>
+            <p className="mt-1 text-5xl font-bold tracking-tight text-foreground sm:text-6xl">
+              24 € <span className="text-sm font-medium tracking-normal text-muted-foreground">/ mois</span>
+            </p>
+            <p className="text-sm text-muted-foreground">Tarif indicatif</p>
+          </CardHeader>
+          <CardContent className="px-0">
+            <ul className="landing-rule grid gap-3 border-t pt-5 text-sm">
+              {inclusions.map((inclusion) => (
+                <li key={inclusion} className="flex items-start gap-2.5">
+                  <span className="pricing-check" aria-hidden="true">
+                    <Check size={13} strokeWidth={2.5} />
+                  </span>
+                  {inclusion}
+                </li>
+              ))}
+            </ul>
+          </CardContent>
+          <Link href="/signup" className="rp-primary">
             Essai gratuit <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
-        </CardFooter>
-      </Card>
+        </Card>
+      </div>
     </section>
   );
 }

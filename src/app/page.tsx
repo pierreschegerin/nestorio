@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import {
+  ArrowRight,
   CalendarCheck,
   ChevronDown,
   MapPin,
@@ -15,7 +16,7 @@ import restaurantPhoto from "@/assets/landing/restaurant-service.webp";
 import waitressPhoto from "@/assets/landing/serveuse-restaurant.webp";
 import { EstablishmentSearch } from "@/components/landing/establishment-search";
 import { Pricing } from "@/components/landing/pricing";
-import { ReplySandbox } from "@/components/landing/reply-sandbox";
+import { ReplySimulator } from "@/components/landing/reply-simulator";
 import { SiteHeader } from "@/components/landing/site-header";
 import { SmoothScroll } from "@/components/landing/smooth-scroll";
 import { Badge } from "@/components/ui/badge";
@@ -78,7 +79,7 @@ function HowItWorks() {
       </div>
       <ol className="grid gap-5 md:grid-cols-3 md:gap-8">
         {steps.map(({ title, description, Icon }, index) => (
-          <li key={title} className="grid content-start gap-2 border-t border-border pt-4 md:pt-5">
+          <li key={title} className="landing-rule grid content-start gap-2 border-t pt-4 md:pt-5">
             <div className="mb-1 flex items-center gap-2.5">
               <span className="grid size-9 place-items-center rounded-lg bg-primary text-sm font-semibold tabular-nums text-primary-foreground" aria-hidden="true">0{index + 1}</span>
               <Icon className="size-5 text-brand" aria-hidden="true" />
@@ -97,16 +98,18 @@ function WhyNestorio() {
     <section className="landing-section" aria-labelledby="why-nestorio-title">
       <div className="landing-benefits">
         <h2 id="why-nestorio-title">Pourquoi Nestorio</h2>
-        <Image
-          src={counterPhoto}
-          alt="Un commerçant sourit à une cliente qui présente son téléphone au comptoir."
-          className="landing-benefits-photo"
-          sizes="(max-width: 600px) calc(100vw - 64px), (max-width: 860px) calc(100vw - 100px), (max-width: 1340px) 40vw, 490px"
-          placeholder="blur"
-        />
+        <div className="landing-benefits-photo landing-offset">
+          <Image
+            src={counterPhoto}
+            alt="Un commerçant sourit à une cliente qui présente son téléphone au comptoir."
+            className="landing-photo"
+            sizes="(max-width: 600px) calc(100vw - 74px), (max-width: 860px) calc(100vw - 110px), (max-width: 1340px) 38vw, 475px"
+            placeholder="blur"
+          />
+        </div>
         <ul className="landing-benefits-list">
           {benefits.map(({ title, description, Icon }) => (
-            <li key={title} className="grid content-start gap-1.5 border-t border-border pt-3.5">
+            <li key={title} className="landing-rule grid content-start gap-1.5 border-t pt-3.5">
               <span className="mb-0.5 grid size-8 place-items-center rounded-lg bg-primary text-primary-foreground">
                 <Icon className="size-[17px]" aria-hidden="true" />
               </span>
@@ -149,24 +152,42 @@ function FrequentlyAskedQuestions() {
       <div className="section-intro">
         <h2 id="faq-title">Questions fréquentes</h2>
       </div>
-      <div className="faq-questions border-t border-border">
+      <div className="faq-questions landing-rule border-t">
         {questions.map(({ question, answer }) => (
           <details key={question} name="faq">
-            <summary className="cursor-pointer rounded-sm focus-visible:outline-2 focus-visible:outline-ring">
+            <summary className="rounded-sm">
               {question}
-              <ChevronDown size={17} aria-hidden="true" />
+              <span className="faq-toggle" aria-hidden="true">
+                <ChevronDown size={17} />
+              </span>
             </summary>
             <p>{answer}</p>
           </details>
         ))}
       </div>
-      <Image
-        src={waitressPhoto}
-        alt="Une serveuse tient un carnet de commandes dans un restaurant."
-        className="faq-photo"
-        sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 800px) 544px, (max-width: 1340px) 41vw, 550px"
-        placeholder="blur"
-      />
+      <div className="faq-photo landing-offset">
+        <Image
+          src={waitressPhoto}
+          alt="Une serveuse tient un carnet de commandes dans un restaurant."
+          className="landing-photo"
+          sizes="(max-width: 580px) calc(100vw - 42px), (max-width: 800px) 535px, (max-width: 1340px) 36vw, 445px"
+          placeholder="blur"
+        />
+      </div>
+    </section>
+  );
+}
+
+function FinalCallToAction() {
+  return (
+    <section className="last-call" aria-labelledby="last-call-title">
+      <div>
+        <h2 id="last-call-title">Prêt à répondre à vos avis Google en 10 secondes&nbsp;?</h2>
+        <p>Essayez Nestorio gratuitement, sans engagement.</p>
+      </div>
+      <Link href="/signup" className="rp-primary">
+        Essai gratuit <ArrowRight className="size-4" aria-hidden="true" />
+      </Link>
     </section>
   );
 }
@@ -175,18 +196,19 @@ export default function Home() {
   return (
     <>
       <SmoothScroll />
-      <div className="landing flex-1">
+      <div className="landing landing-home flex-1">
         <SiteHeader />
-        <main className="pb-14 sm:pb-20">
+        <main className="pb-10 sm:pb-14">
           <section className="search-hero" aria-labelledby={auditSectionId}>
             <EstablishmentSearch
               examplePlaceId="ChIJdQn7zN5x5kcRhKnVo8EDJS0"
               photo={
-                <div className="search-hero-photo">
+                <div className="search-hero-photo landing-offset">
                   <Image
                     src={restaurantPhoto}
                     alt="Un serveur prend la commande de clients attablés dans un restaurant."
-                    sizes="(max-width: 600px) calc(100vw - 12px), (max-width: 650px) calc(100vw - 30px), (max-width: 860px) 640px, (max-width: 1340px) 63vw, 860px"
+                    className="landing-photo"
+                    sizes="(max-width: 600px) calc(100vw - 46px), (max-width: 668px) calc(100vw - 62px), (max-width: 860px) 605px, (max-width: 1340px) 49vw, 625px"
                     placeholder="blur"
                     fetchPriority="high"
                     loading="eager"
@@ -206,17 +228,12 @@ export default function Home() {
               </p>
             </EstablishmentSearch>
           </section>
-          <section id="demo" className="landing-section reply-simulator scroll-mt-24" aria-labelledby="reply-simulator-title">
-            <div className="section-intro sm:flex sm:items-end sm:justify-between sm:gap-6">
-              <h2 id="reply-simulator-title">Simulateur de réponse IA</h2>
-              <p className="max-w-[34ch]">Choisissez un ton pour voir la réponse suggérée dans WhatsApp.</p>
-            </div>
-            <ReplySandbox />
-          </section>
+          <ReplySimulator />
           <HowItWorks />
           <WhyNestorio />
           <Pricing />
           <FrequentlyAskedQuestions />
+          <FinalCallToAction />
         </main>
       </div>
     </>
