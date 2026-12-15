@@ -1,6 +1,7 @@
 "use client";
 
 import { Popover } from "@base-ui/react/popover";
+import { Brand } from "@/components/brand";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { WorkspaceProvider } from "./workspace-context";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
@@ -10,12 +11,17 @@ import {
   Bell,
   Building2,
   ChevronDown,
+  ClipboardList,
+  Database,
+  LayoutDashboard,
   MessageSquare,
   QrCode,
   LogOut,
+  Settings,
   Shield,
   Plus,
   LoaderCircle,
+  TrendingUp,
 } from "lucide-react";
 import { parseAsString, useQueryState } from "nuqs";
 import { useState, useEffect, useRef, type FormEvent } from "react";
@@ -24,10 +30,28 @@ import { useTheme } from "next-themes";
 
 import type { DashboardShellProps } from "@/types/workspace";
 
-const navigation = [
+const sharedSections = [
+  { href: "/dashboard/analytics", label: "Analyse & IA", Icon: TrendingUp },
+  { href: "/dashboard/collect", label: "QR Code", Icon: QrCode },
+  { href: "/dashboard/alerts", label: "Alertes", Icon: Bell },
+] as const;
+
+const secondarySections = [
+  { href: "/dashboard/sources", label: "Sources", Icon: Database },
+  { href: "/dashboard/audit", label: "Audit Google", Icon: ClipboardList },
+  { href: "/dashboard/settings", label: "Réglages", Icon: Settings },
+] as const;
+
+const desktopSections = [
+  { href: "/dashboard", label: "Vue d’ensemble", Icon: LayoutDashboard },
+  { href: "/dashboard/reviews", label: "Avis", Icon: MessageSquare },
+  ...sharedSections,
+  ...secondarySections,
+] as const;
+
+const mobileSections = [
   { href: "/dashboard", label: "Avis", Icon: MessageSquare },
-  { href: "/dashboard/collect", label: "Collecter", Icon: QrCode },
-  { href: "/dashboard/settings", label: "Alertes", Icon: Bell },
+  ...sharedSections,
 ] as const;
 
 export function DashboardShell(props: DashboardShellProps) {
@@ -65,6 +89,7 @@ function WorkspaceShell({
   const [creatingProject, setCreatingProject] = useState(false);
   const [projectError, setProjectError] = useState<string | null>(null);
   const selectedProject = projects.find((project) => project.id === projectId);
+  const projectHref = (pathname: string) => projectId ? { pathname, query: { projectId } } : pathname;
 
   useEffect(() => {
     if (
@@ -132,26 +157,52 @@ function WorkspaceShell({
   }, [selectedProject]);
 
   return (
-    <div className="min-h-dvh bg-background">
+    <div className="min-h-dvh bg-background lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] xl:grid-cols-[15rem_minmax(0,1fr)]">
+      <aside className="hidden border-e border-sidebar-border bg-sidebar text-sidebar-foreground lg:block">
+        <div className="sticky top-0 max-h-dvh overflow-y-auto p-4">
+          <Link href={projectHref("/dashboard")} className="mx-2 my-3 inline-flex rounded-lg">
+            <Brand />
+          </Link>
+          <nav aria-label="Navigation principale" className="mt-6">
+            <ul className="grid gap-1">
+              {desktopSections.map(({ href, label, Icon }) => {
+                const current = pathname === href;
+                const active = current || (href !== "/dashboard" && pathname.startsWith(`${href}/`));
+                return (
+                  <li key={href}>
+                    <Link
+                      href={projectHref(href)}
+                      aria-current={current ? "page" : active ? "location" : undefined}
+                      className={`flex min-h-11 items-center gap-3 rounded-lg border-s-2 px-3 text-sm font-medium ${active ? "border-s-primary bg-sidebar-accent text-sidebar-accent-foreground" : "border-s-transparent text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"}`}
+                    >
+                      <Icon aria-hidden="true" className="size-[18px] shrink-0" />
+                      {label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        </div>
+      </aside>
+
       <nav
         data-slot="dashboard-navigation"
         aria-label="Navigation principale"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-card pb-[env(safe-area-inset-bottom,0px)] md:static md:mx-auto md:max-w-2xl md:border-t-0 md:border-b md:bg-background md:pb-0"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-card pb-[env(safe-area-inset-bottom,0px)] lg:hidden"
       >
-        <ul className="grid grid-cols-3 gap-1 px-2 py-2 md:px-4">
-          {navigation.map(({ href, label, Icon }) => {
+        <ul className="mx-auto grid max-w-2xl grid-cols-4 gap-1 px-2 py-2">
+          {mobileSections.map(({ href, label, Icon }) => {
             const current = pathname === href;
-            const active = current || (href === "/dashboard"
-              ? pathname === "/dashboard/reviews"
-              : pathname.startsWith(`${href}/`));
+            const active = current || (href === "/dashboard" && pathname === "/dashboard/reviews");
             return (
               <li key={href}>
                 <Link
-                  href={projectId ? { pathname: href, query: { projectId } } : href}
+                  href={projectHref(href)}
                   aria-current={current ? "page" : active ? "location" : undefined}
-                  className={`flex min-h-13 flex-col items-center justify-center gap-1 rounded-xl px-2 py-1 text-sm font-semibold focus-visible:outline-2 focus-visible:-outline-offset-2 md:min-h-11 md:flex-row md:gap-2 ${active
-                    ? "bg-sidebar-primary text-sidebar-primary-foreground ring-1 ring-brand/20 ring-inset focus-visible:outline-sidebar-primary-foreground"
-                    : "text-foreground hover:bg-muted focus-visible:outline-ring"
+                  className={`flex min-h-13 flex-col items-center justify-center gap-1 rounded-lg px-1 py-1 text-center text-xs leading-tight font-semibold focus-visible:outline-2 focus-visible:-outline-offset-2 ${active
+                    ? "border-b-2 border-primary bg-accent text-accent-foreground"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
                   }`}
                 >
                   <Icon aria-hidden="true" className="size-5 shrink-0" />
@@ -163,8 +214,8 @@ function WorkspaceShell({
         </ul>
       </nav>
 
-      <div className="mx-auto max-w-2xl">
-        <header className="px-4 pt-3">
+      <div className="mx-auto w-full max-w-3xl min-w-0 pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))] lg:max-w-none lg:pb-0">
+        <header className="mx-auto max-w-[1420px] px-4 pt-3 lg:px-[clamp(18px,2.4vw,36px)]">
           <Popover.Root open={workspaceOpen} onOpenChange={setWorkspaceOpen}>
             <Popover.Trigger
               className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-lg px-2 text-sm font-semibold text-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
@@ -177,7 +228,7 @@ function WorkspaceShell({
               <Popover.Positioner align="start" sideOffset={4} className="z-40">
                 <Popover.Popup
                   aria-label="Établissement et compte"
-                  className="w-72 max-w-[calc(100vw-2rem)] space-y-3 rounded-xl border border-border bg-popover p-3 text-sm text-popover-foreground shadow-lg"
+                  className="max-h-(--available-height) w-72 max-w-[calc(100vw-2rem)] space-y-3 overflow-y-auto rounded-xl border border-border bg-popover p-3 text-sm text-popover-foreground shadow-lg"
                 >
                   <div className="space-y-1">
                     <label className="font-medium" htmlFor="dashboard-project-selector">
@@ -230,6 +281,16 @@ function WorkspaceShell({
                       Administration
                     </Link>
                   )}
+                  <div className="grid gap-1 border-t border-border pt-3 lg:hidden">
+                    {secondarySections.map(({ href, label, Icon }) => (
+                      <Link key={href} href={projectHref(href)} onClick={() => setWorkspaceOpen(false)}
+                        aria-current={pathname === href ? "page" : undefined}
+                        className="flex min-h-11 items-center gap-2 rounded-lg px-2 font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring">
+                        <Icon aria-hidden="true" className="size-4" />
+                        {label}
+                      </Link>
+                    ))}
+                  </div>
                   <div className="space-y-2 border-t border-border pt-3">
                     <div className="flex items-center gap-2">
                       <div className="min-w-0 flex-1">

@@ -39,8 +39,8 @@ export default async function CollectPage({ searchParams }: CollectPageProps) {
   return (
     <main className="app-page grid-cols-1">
       <header className="grid gap-1">
-        <h1 className="text-3xl tracking-tight">Collecter des avis</h1>
-        <p className="text-sm text-muted-foreground">À poser sur les tables ou près de la caisse.</p>
+        <h1 className="text-2xl tracking-tight sm:text-3xl">QR Code</h1>
+        <p className="text-sm text-muted-foreground">Montrez le QR code à vos clients ou imprimez-le pour vos tables.</p>
       </header>
       <CollectPanel
         restaurantName={restaurantName}

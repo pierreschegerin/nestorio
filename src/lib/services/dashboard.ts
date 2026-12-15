@@ -1,6 +1,6 @@
 import "server-only";
 
-import { reviewThemes } from "@/lib/review-metrics";
+import { isCriticalReview, reviewThemes } from "@/lib/review-metrics";
 import { createClient } from "@/lib/supabase/server";
 import type {
   DashboardFrustration,
@@ -190,7 +190,7 @@ async function loadProjectDashboardData(
   const normalizedQuery = filters?.search?.trim().toLocaleLowerCase();
   const unperiodFilteredReviews = reviews.filter((review) => {
     if (filters?.status && filters.status !== "all" && review.status !== filters.status) return false;
-    if (filters?.urgent === "true" && (review.status !== "to_do" || (review.analysis?.severity ?? 0) < 3)) return false;
+    if (filters?.urgent === "true" && !isCriticalReview(review)) return false;
     if (filters?.sentiment && filters.sentiment !== "all" && review.analysis?.sentiment !== filters.sentiment) {
       return false;
     }

@@ -1,5 +1,14 @@
 import type { EnrichedReview, ReviewAnalysisResult } from "@/types/dashboard";
 
+export function getImportedReviewReply(review: EnrichedReview) {
+  const reply = (review.raw_data as { ownerReply?: unknown } | null)?.ownerReply;
+  return typeof reply === "string" && reply.trim() ? reply : null;
+}
+
+export function isCriticalReview(review: EnrichedReview) {
+  return review.status === "to_do" && (review.analysis?.severity ?? 0) >= 3 && !getImportedReviewReply(review);
+}
+
 export function reviewThemes(analysis: ReviewAnalysisResult | null) {
   return [
     ...new Set(

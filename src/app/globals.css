@@ -186,7 +186,7 @@ body {
 body:has([data-slot="audit-save-bar"]) > [data-slot="footer"] {
   padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
 }
-@media (width < 48rem) {
+@media (width < 64rem) {
   body:has([data-slot="dashboard-navigation"]) > [data-slot="footer"] {
     padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
   }
